@@ -3,7 +3,7 @@
 Free personal fitness tracker: calories, macros, micronutrients, workouts, cardio, body fat, strength ranks by age and gender, and an AI assistant.
 
 ## Try it
-**Live app:** https://get-ascension.netlify.app/  
+**Live app:** https://get-ascension.netlify.app 
 
 Open the link in your browser. It works on phone and computer.
 [Optional: On a phone, tap Share, then "Add to Home Screen" to use it like an app.]
