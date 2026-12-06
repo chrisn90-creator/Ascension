@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="IronLog">
+<meta name="theme-color" content="#000000">
+<meta name="format-detection" content="telephone=no">
+<title>IronLog</title>
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACE0lEQVR4Xu3cwW3cMBAFUCVIFekj5aQ6l5M+UkcOQQAfVuv5MytKct47kxI5HPw1JMHbBgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwD9fzirF2+8f9Vv//P6rPvgurl+Br6eUMqrLtsXjr+8WFTihOdK6/NWbdU29vfRmTaxujskOJ3OvY7KLydyGpc0x39v8Cuear39+hbqlzcG9aA52aQ40BznJgeQgJzmQHOQkB7u+zWvz8Jndp3yPemVHnMI0Ofae5q58ystBpzBqjucdoD/WOO4U+s1ROfvKGCYqFa6MeajZHPX71UeSqte2PvK9ZnPwP9Ac7NIcaA5ykgPJQU5yIDnISQ4kBznJwa4XfM+xWO81AQ2SA39zkJMcSA5ykgPJQU5yIDnISQ4kBznJgeQgJzmQHOQkB5KD3P0+9rn1v4W515dKflbws0JOciA5yEkOJAc5yYHkICc5kBzkJAevTo76C476SFL12tZHvtdPjsr9KmOYqFS4MuahfnNs2wd3ba+JyPM6T05h1BxP+mOyJlJ71R6ewgu+5xiugJc44hSmycEnpjnYpTnQHOQkB5KDnORAcpCTHFwjOeZP8eZXONd8/fMr1K1OjsneJnOvY7KLydyG1c3x4bvcPYvrcqjeXnqzJk5ojkZ/rK/L0dIdpeMBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAICeP9Wrc+RZkVu1AAAAAElFTkSuQmCC">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACE0lEQVR4Xu3cwW3cMBAFUCVIFekj5aQ6l5M+UkcOQQAfVuv5MytKct47kxI5HPw1JMHbBgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwD9fzirF2+8f9Vv//P6rPvgurl+Br6eUMqrLtsXjr+8WFTihOdK6/NWbdU29vfRmTaxujskOJ3OvY7KLydyGpc0x39v8Cuear39+hbqlzcG9aA52aQ40BznJgeQgJzmQHOQkB7u+zWvz8Jndp3yPemVHnMI0Ofae5q58ystBpzBqjucdoD/WOO4U+s1ROfvKGCYqFa6MeajZHPX71UeSqte2PvK9ZnPwP9Ac7NIcaA5ykgPJQU5yIDnISQ4kBznJwa4XfM+xWO81AQ2SA39zkJMcSA5ykgPJQU5yIDnISQ4kBznJgeQgJzmQHOQkB5KD3P0+9rn1v4W515dKflbws0JOciA5yEkOJAc5yYHkICc5kBzkJAevTo76C476SFL12tZHvtdPjsr9KmOYqFS4MuahfnNs2wd3ba+JyPM6T05h1BxP+mOyJlJ71R6ewgu+5xiugJc44hSmycEnpjnYpTnQHOQkB5KDnORAcpCTHFwjOeZP8eZXONd8/fMr1K1OjsneJnOvY7KLydyG1c3x4bvcPYvrcqjeXnqzJk5ojkZ/rK/L0dIdpeMBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAICeP9Wrc+RZkVu1AAAAAElFTkSuQmCC">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<style>
+:root{color-scheme:dark}
+*{-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+html,body{margin:0;background:#000;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;overscroll-behavior-y:none}
+input,select,textarea{font-size:16px!important}
+button,select,input[type=file]{touch-action:manipulation}
+button{min-height:44px;min-width:44px;cursor:pointer}
+button:active{opacity:.7}
+button:disabled{opacity:.4}
+.card{background:#0d0d0f;border-radius:22px;padding:18px 16px;margin-bottom:10px}
+.inp{width:100%;min-width:0;min-height:46px;background:#18181b;color:#fff;border:1px solid transparent;border-radius:12px;padding:8px 12px;outline:none;-webkit-appearance:none;appearance:none}
+textarea.inp{min-height:72px;resize:vertical;font-family:inherit}
+.inp:focus{border-color:#a1a1aa}
+select.inp{padding-right:6px}
+input[type=date].inp,input[type=time].inp{display:block;text-align:left}
+.btn{min-height:46px;border-radius:12px;padding:0 14px;font-weight:600;background:#1c1c1f;color:#fff;border:0;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn-p{background:#f4f4f5;color:#000}
+.btn-d{background:transparent;color:#fca5a5}
+.lbl{display:block;font-size:12px;color:#a1a1aa;font-weight:500;margin-bottom:5px}
+.safe-top{padding-top:env(safe-area-inset-top)}
+.safe-bot{padding-bottom:env(safe-area-inset-bottom)}
+.flash{animation:flash .6s ease-in-out 6}
+@keyframes flash{50%{background:#f4f4f5;color:#000}}
+#reader video{width:100%!important;border-radius:12px}
+#boot{padding:calc(env(safe-area-inset-top) + 60px) 24px;text-align:center;color:#d4d4d8}
+</style>
+</head>
+<body>
+<div id="root"><div id="boot">Loading IronLog…<br><small>The first load needs an internet connection.</small></div></div>
+<script>
+(function(){
+  try{
+    var m={name:"IronLog",short_name:"IronLog",display:"standalone",background_color:"#000000",theme_color:"#000000",start_url:location.href.split('#')[0],icons:[{src:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACE0lEQVR4Xu3cwW3cMBAFUCVIFekj5aQ6l5M+UkcOQQAfVuv5MytKct47kxI5HPw1JMHbBgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwD9fzirF2+8f9Vv//P6rPvgurl+Br6eUMqrLtsXjr+8WFTihOdK6/NWbdU29vfRmTaxujskOJ3OvY7KLydyGpc0x39v8Cuear39+hbqlzcG9aA52aQ40BznJgeQgJzmQHOQkB7u+zWvz8Jndp3yPemVHnMI0Ofae5q58ystBpzBqjucdoD/WOO4U+s1ROfvKGCYqFa6MeajZHPX71UeSqte2PvK9ZnPwP9Ac7NIcaA5ykgPJQU5yIDnISQ4kBznJwa4XfM+xWO81AQ2SA39zkJMcSA5ykgPJQU5yIDnISQ4kBznJgeQgJzmQHOQkB5KD3P0+9rn1v4W515dKflbws0JOciA5yEkOJAc5yYHkICc5kBzkJAevTo76C476SFL12tZHvtdPjsr9KmOYqFS4MuahfnNs2wd3ba+JyPM6T05h1BxP+mOyJlJ71R6ewgu+5xiugJc44hSmycEnpjnYpTnQHOQkB5KDnORAcpCTHFwjOeZP8eZXONd8/fMr1K1OjsneJnOvY7KLydyG1c3x4bvcPYvrcqjeXnqzJk5ojkZ/rK/L0dIdpeMBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAICeP9Wrc+RZkVu1AAAAAElFTkSuQmCC",sizes:"180x180",type:"image/png"}]};
+    var l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));document.head.appendChild(l);
+  }catch(e){}
+  setTimeout(function(){var b=document.getElementById('boot');if(b)b.innerHTML='IronLog could not start.<br>Check your connection and reload. Your saved data is not affected.';},20000);
+})();
+</script>
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useRef, useMemo } = React;
+
+/* ================= CONSTANTS ================= */
+const STORE_KEY = 'ironlog.v1';
+// [key, label, unit, default target, group, upper limit, limit applies to supplements only]
+const NUTRIENTS = [
+  ['calories','Calories','kcal',2250,'macro'],
+  ['protein','Protein','g',190,'macro'],
+  ['carbs','Carbs','g',235,'macro'],
+  ['fat','Fat','g',60,'macro'],
+  ['sodium','Sodium','mg',2300,'Macrominerals & Electrolytes',2300],
+  ['potassium','Potassium','mg',3400,'Macrominerals & Electrolytes'],
+  ['calcium','Calcium','mg',1000,'Macrominerals & Electrolytes',2500],
+  ['magnesium','Magnesium','mg',420,'Macrominerals & Electrolytes',350,true],
+  ['iron','Iron','mg',8,'Trace Minerals',45],
+  ['zinc','Zinc','mg',11,'Trace Minerals',40],
+  ['copper','Copper','mg',0.9,'Trace Minerals',10],
+  ['selenium','Selenium','mcg',55,'Trace Minerals',400],
+  ['manganese','Manganese','mg',2.3,'Trace Minerals',11],
+  ['vitA','Vitamin A','mcg',900,'Fat-Soluble Vitamins',3000,true],
+  ['vitD','Vitamin D','mcg',20,'Fat-Soluble Vitamins',100],
+  ['vitE','Vitamin E','mg',15,'Fat-Soluble Vitamins',1000,true],
+  ['vitK','Vitamin K','mcg',120,'Fat-Soluble Vitamins'],
+  ['vitC','Vitamin C','mg',90,'Water-Soluble B-Complex & C',2000],
+  ['b1','B1 Thiamine','mg',1.2,'Water-Soluble B-Complex & C'],
+  ['b2','B2 Riboflavin','mg',1.3,'Water-Soluble B-Complex & C'],
+  ['b3','B3 Niacin','mg',16,'Water-Soluble B-Complex & C',35,true],
+  ['b5','B5 Pantothenic','mg',5,'Water-Soluble B-Complex & C'],
+  ['b6','B6','mg',1.3,'Water-Soluble B-Complex & C',100],
+  ['b7','B7 Biotin','mcg',30,'Water-Soluble B-Complex & C'],
+  ['b9','B9 Folate','mcg',400,'Water-Soluble B-Complex & C',1000,true],
+  ['b12','B12','mcg',2.4,'Water-Soluble B-Complex & C'],
+  ['omega3','Omega-3 EPA+DHA','mg',500,'Fatty Acids & Fiber',5000,true],
+  ['fiber','Fiber','g',38,'Fatty Acids & Fiber'],
+].map(([key,label,unit,def,group,ul,suppOnly])=>({key,label,unit,def,group,ul,suppOnly}));
+const NKEYS = NUTRIENTS.map(n=>n.key);
+const MACROS = NUTRIENTS.filter(n=>n.group==='macro');
+const MICROS = NUTRIENTS.filter(n=>n.group!=='macro');
+const MICRO_GROUPS = [...new Set(MICROS.map(n=>n.group))];
+const SLOTS = ['Breakfast','Lunch','Dinner','Snacks'];
+const TIMINGS = ['Morning','Pre-Workout','Intra/Post-Workout','Evening/Bedtime'];
+const MODALITIES = {'Incline Treadmill Walk':6,'Running':9.8,'Cycling':7,'StairMaster':8.8,'Rowing':7,'HIIT':8,'Sports':7,'Other':5};
+const OZ = 29.5735;
+
+const EX_RAW = {
+  Chest:'Barbell Bench Press|Incline Barbell Press|Dumbbell Bench Press|Incline Dumbbell Press|Machine Chest Press|Weighted Dip|Cable Fly|Pec Deck|Push-Up',
+  Back:'Deadlift|Barbell Row|Pendlay Row|Dumbbell Row|Chest-Supported Row|Seated Cable Row|Lat Pulldown|Pull-Up|Chin-Up|Straight-Arm Pulldown|T-Bar Row',
+  Shoulders:'Overhead Press|Seated Dumbbell Press|Machine Shoulder Press|Dumbbell Lateral Raise|Cable Lateral Raise|Rear Delt Fly|Face Pull|Barbell Shrug',
+  Biceps:'Barbell Curl|Dumbbell Curl|Incline Dumbbell Curl|Hammer Curl|Preacher Curl|Cable Curl',
+  Triceps:'Close-Grip Bench Press|Triceps Pushdown|Overhead Triceps Extension|Skull Crusher',
+  Quads:'Back Squat|Front Squat|Hack Squat|Leg Press|Bulgarian Split Squat|Walking Lunge|Leg Extension',
+  'Hamstrings & Glutes':'Romanian Deadlift|Hip Thrust|Lying Leg Curl|Seated Leg Curl|Good Morning|Glute Bridge|Back Extension',
+  Calves:'Standing Calf Raise|Seated Calf Raise',
+  Core:'Hanging Leg Raise|Cable Crunch|Ab Wheel Rollout|Plank'
+};
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const EXERCISES = Object.entries(EX_RAW).flatMap(([muscle,v])=>v.split('|').map(name=>({id:slug(name),name,muscle})));
+
+const rt = (id,name,list)=>({id,name,exercises:list.map(([n,sets,reps])=>({exId:slug(n),sets,reps}))});
+const SAMPLE_ROUTINES = [
+  rt('ua','Upper A',[['Barbell Bench Press',4,'5-8'],['Barbell Row',4,'6-8'],['Seated Dumbbell Press',3,'8-10'],['Lat Pulldown',3,'8-12'],['Dumbbell Curl',3,'10-12'],['Triceps Pushdown',3,'10-12']]),
+  rt('la','Lower A',[['Back Squat',4,'5-8'],['Romanian Deadlift',3,'8-10'],['Leg Press',3,'10-12'],['Lying Leg Curl',3,'10-12'],['Standing Calf Raise',4,'10-15'],['Hanging Leg Raise',3,'10-15']]),
+  rt('ub','Upper B',[['Overhead Press',4,'5-8'],['Pull-Up',4,'6-10'],['Incline Dumbbell Press',3,'8-10'],['Seated Cable Row',3,'8-12'],['Dumbbell Lateral Raise',3,'12-15'],['Hammer Curl',3,'10-12'],['Skull Crusher',3,'10-12']]),
+  rt('lb','Lower B',[['Deadlift',3,'3-6'],['Front Squat',3,'6-8'],['Bulgarian Split Squat',3,'8-12'],['Leg Extension',3,'12-15'],['Seated Leg Curl',3,'10-12'],['Seated Calf Raise',4,'12-15'],['Cable Crunch',3,'10-15']]),
+];
+
+/* ================= HELPERS ================= */
+const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const num = v => { const n = parseFloat(String(v??'').replace(',','.')); return Number.isFinite(n) ? n : 0; };
+const pos = v => Math.max(0,num(v));
+const round = (v,d=0) => { const p=10**d; return Math.round(num(v)*p)/p; };
+const fmt = v => { const a=Math.abs(num(v)); return round(v, a>=100?0:a>=10?1:2).toLocaleString(); };
+const pad = n => String(n).padStart(2,'0');
+const dstr = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;   // local time, never UTC
+const today = () => dstr(new Date());
+const parseD = s => { const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d,12); };
+const addDays = (s,n) => { const d=parseD(s); d.setDate(d.getDate()+n); return dstr(d); };
+const lastN = (end,n) => Array.from({length:n},(_,i)=>addDays(end,i-n+1));
+const short = s => parseD(s).toLocaleDateString(undefined,{month:'numeric',day:'numeric'});
+const nice = s => s===today()?'Today':s===addDays(today(),-1)?'Yesterday':parseD(s).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+const validDate = s => typeof s==='string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
+const avg = a => a.length ? a.reduce((x,y)=>x+y,0)/a.length : null;
+const clone = o => typeof structuredClone==='function' ? structuredClone(o) : JSON.parse(JSON.stringify(o));
+const isObj = o => o && typeof o==='object' && !Array.isArray(o);
+const arr = a => Array.isArray(a) ? a.filter(isObj) : [];
+
+const cleanN = n => { const o={}; NKEYS.forEach(k=>{ const v=pos(n&&n[k]); if(v) o[k]=v; }); return o; };
+const scaleN = (n,f) => { const o={}; for(const k in (n||{})) o[k]=num(n[k])*f; return o; };
+const addN = (a,b) => { for(const k in (b||{})) a[k]=(a[k]||0)+num(b[k]); return a; };
+const entryN = e => scaleN(e.per, num(e.amount));
+
+const emptyDay = () => ({water:[],sleep:{bed:'',wake:'',quality:0},steps:'',activeOverride:'',supps:{},food:[]});
+const getDay = (s,d) => s.days[d] || emptyDay();
+const ensureDay = (s,d) => (s.days[d] || (s.days[d]=emptyDay()));
+
+const defaultSettings = () => ({
+  targets:{...Object.fromEntries(NUTRIENTS.map(n=>[n.key,n.def])), water:100, steps:10000, burn:500, sleep:8},
+  waterUnit:'oz', rest:90, apiKey:'', model:'gemini-2.5-flash', defaultWeight:180, restingCal:0, dedupeSteps:true
+});
+const defaultProfile = () => ({sex:'',age:'',heightIn:'',goals:'',conditions:'',experience:'Intermediate',days:4,minutes:60,equipment:'Full gym',shareScan:true,speak:false});
+const defaultState = () => ({version:1,settings:defaultSettings(),days:{},weights:[],workouts:[],cardio:[],routines:clone(SAMPLE_ROUTINES),customExercises:[],foods:[],supplements:[],profile:defaultProfile(),chat:[],bodyScans:[],active:null,restEnd:0,restTotal:0,lastBackup:''});
+
+// Repairs anything loaded from storage or an imported file so bad data can't crash the UI.
+function normalize(raw){
+  const base = defaultState();
+  if(!isObj(raw)) return base;
+  const st = isObj(raw.settings)?raw.settings:{};
+  const settings = {...base.settings,...st, targets:{...base.settings.targets,...(isObj(st.targets)?st.targets:{})}};
+  settings.apiKey = String(settings.apiKey||''); settings.model = String(settings.model||'gemini-2.5-flash');
+  const food = e => ({id:String(e.id||uid()),slot:SLOTS.includes(e.slot)?e.slot:'Snacks',name:String(e.name||'Food'),brand:String(e.brand||''),amount:e.amount===undefined?1:pos(e.amount),unit:String(e.unit||'serving'),per:cleanN(e.per)});
+  const days = {};
+  Object.entries(isObj(raw.days)?raw.days:{}).forEach(([d,v])=>{
+    if(!validDate(d)||!isObj(v)) return;
+    days[d]={...emptyDay(),...v,water:Array.isArray(v.water)?v.water.map(num):[],sleep:{...emptyDay().sleep,...(isObj(v.sleep)?v.sleep:{})},supps:isObj(v.supps)?v.supps:{},food:arr(v.food).map(food)};
+  });
+  const exs = list => arr(list).map(x=>({...x,exId:String(x.exId||uid()),name:String(x.name||'Exercise'),sets:arr(x.sets)}));
+  const workout = w => ({...w,id:String(w.id||uid()),name:String(w.name||'Workout'),date:validDate(w.date)?w.date:today(),exercises:exs(w.exercises),prs:Array.isArray(w.prs)?w.prs.map(String):[]});
+  return {
+    ...base, settings, days,
+    weights: arr(raw.weights).filter(w=>validDate(w.date)&&pos(w.weight)).sort((a,b)=>a.date.localeCompare(b.date)),
+    workouts: arr(raw.workouts).map(workout),
+    cardio: arr(raw.cardio).filter(c=>validDate(c.date)).map(c=>({...c,id:String(c.id||uid()),modality:String(c.modality||'Other')})),
+    routines: Array.isArray(raw.routines)?arr(raw.routines).map(r=>({id:String(r.id||uid()),name:String(r.name||'Routine'),exercises:arr(r.exercises)})):base.routines,
+    customExercises: arr(raw.customExercises).map(e=>({id:String(e.id||uid()),name:String(e.name||'Exercise'),muscle:String(e.muscle||'Other')})),
+    foods: arr(raw.foods).map(f=>({...f,id:String(f.id||uid()),name:String(f.name||'Food'),unit:String(f.unit||'serving'),per:cleanN(f.per)})),
+    supplements: arr(raw.supplements).map(x=>({...x,id:String(x.id||uid()),name:String(x.name||'Supplement'),timing:TIMINGS.includes(x.timing)?x.timing:'Morning',n:cleanN(x.n)})),
+    profile:{...defaultProfile(),...(isObj(raw.profile)?raw.profile:{})},
+    chat: arr(raw.chat).slice(-40).map(m=>({id:String(m.id||uid()),role:m.role==='ai'?'ai':'user',text:String(m.text||''),routines:arr(m.routines).map(r=>({name:String(r.name||'Routine'),exercises:arr(r.exercises)})),added:Array.isArray(m.added)?m.added:[]})),
+    bodyScans: arr(raw.bodyScans).filter(x=>validDate(x.date)).map(x=>({...x,id:String(x.id||uid()),strengths:Array.isArray(x.strengths)?x.strengths.map(String):[],focus:Array.isArray(x.focus)?x.focus.map(String):[]})),
+    active: isObj(raw.active)?{...workout(raw.active),startedAt:num(raw.active.startedAt)||Date.now()}:null,
+    restEnd:num(raw.restEnd), restTotal:num(raw.restTotal), lastBackup:String(raw.lastBackup||'')
+  };
+}
+let loadWarning = '';
+function loadState(){
+  let raw=null;
+  try{ raw=localStorage.getItem(STORE_KEY); }catch(e){ loadWarning='This browser is blocking storage. Nothing will be saved (private mode?).'; return defaultState(); }
+  if(!raw) return defaultState();
+  try{ return normalize(JSON.parse(raw)); }
+  catch(e){
+    try{ localStorage.setItem(STORE_KEY+'.corrupt.'+Date.now(), raw); }catch(_){}
+    loadWarning='Saved data was unreadable. A copy was set aside; import your latest backup in Stats → Settings.';
+    return defaultState();
+  }
+}
+
+/* ================= DOMAIN MATH ================= */
+function bodyWeight(s,date){
+  const w=s.weights.filter(x=>x.date<=date);
+  if(w.length) return num(w[w.length-1].weight);
+  return s.weights.length?num(s.weights[0].weight):(pos(s.settings.defaultWeight)||180);
+}
+const metCal = (met,lb,min) => Math.round(met*3.5*(lb*0.4536)/200*pos(min));
+function dayNutrition(s,date){
+  const d=getDay(s,date), total={}, supp={};
+  d.food.forEach(e=>addN(total,entryN(e)));
+  Object.values(d.supps).forEach(x=>{ if(x&&x.n){ addN(total,x.n); addN(supp,x.n); } });
+  return {total,supp};
+}
+function dayBurn(s,date){
+  const d=getDay(s,date), lb=bodyWeight(s,date);
+  const cardio=s.cardio.filter(c=>c.date===date), lifts=s.workouts.filter(w=>w.date===date);
+  const cardioCal=cardio.reduce((a,c)=>a+pos(c.calories),0);
+  const liftCal=lifts.reduce((a,w)=>a+pos(w.calories),0);
+  let steps=pos(d.steps);
+  if(s.settings.dedupeSteps) cardio.forEach(c=>{
+    const spm = c.modality==='Running'?160 : c.modality==='Incline Treadmill Walk'?105 : 0;
+    steps-=spm*pos(c.minutes);
+  });
+  const stepCal=Math.round(Math.max(0,steps)*lb*0.00025);
+  const manual = d.activeOverride!=='' && d.activeOverride!=null;
+  return {stepCal,cardioCal,liftCal,manual,total: manual?Math.round(pos(d.activeOverride)):stepCal+cardioCal+liftCal};
+}
+function sleepHours(sl){
+  if(!sl||!sl.bed||!sl.wake) return null;
+  const m=t=>{const [h,mm]=String(t).split(':').map(Number);return h*60+mm;};
+  const diff=(m(sl.wake)-m(sl.bed)+1440)%1440;
+  return Number.isFinite(diff)&&diff>0?diff/60:null;
+}
+const e1rm = (w,r) => { w=pos(w); r=pos(r); if(!w||!r) return 0; return r===1?w:w*(1+r/30); };
+const doneSets = ex => (ex.sets||[]).filter(s=>s.done&&pos(s.r)>0);
+function exStats(ex){
+  const sets=doneSets(ex);
+  return {maxW:Math.max(0,...sets.map(s=>pos(s.w))), best1:Math.max(0,...sets.map(s=>e1rm(s.w,s.r))), maxR:Math.max(0,...sets.map(s=>pos(s.r))), vol:sets.reduce((a,s)=>a+pos(s.w)*pos(s.r),0), n:sets.length};
+}
+const chrono = list => [...list].sort((a,b)=>a.date.localeCompare(b.date)||num(a.startedAt)-num(b.startedAt));
+function exHistory(workouts,exId){
+  return chrono(workouts).map(w=>{
+    const ex={sets:w.exercises.filter(e=>e.exId===exId).flatMap(e=>e.sets)};
+    return {date:w.date,sets:doneSets(ex),...exStats(ex)};
+  }).filter(h=>h.n);
+}
+function findPRs(workout,earlier){
+  const out=[];
+  workout.exercises.forEach(ex=>{
+    const now=exStats(ex), hist=exHistory(earlier,ex.exId);
+    if(!now.n||!hist.length) return;               // first session is a baseline, not a PR
+    const best=k=>Math.max(...hist.map(h=>h[k]));
+    if(now.maxW>best('maxW')) out.push(`${ex.name}: heaviest set ${fmt(now.maxW)} lb`);
+    if(now.best1>best('best1')+0.01) out.push(`${ex.name}: est. 1RM ${fmt(now.best1)} lb`);
+    if(!now.maxW && !best('maxW') && now.maxR>best('maxR')) out.push(`${ex.name}: ${now.maxR} reps`);
+  });
+  return out;
+}
+/* ================= UI PRIMITIVES ================= */
+function Icon({name,size=20,className=''}){
+  const lib=window.lucide||{};
+  const node=(lib.icons&&lib.icons[name])||lib[name];
+  const kids=Array.isArray(node)?(node[0]==='svg'?node[2]:node):null;
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={'shrink-0 '+className} aria-hidden="true">
+      {kids ? kids.map(([Tag,attrs],i)=>{const {key,...a}=attrs; return <Tag key={i} {...a}/>;}) : <circle cx="12" cy="12" r="4"/>}
+    </svg>
+  );
+}
+function IconBtn({icon,label,onClick,className='',disabled}){
+  return <button type="button" aria-label={label} title={label} disabled={disabled} onClick={onClick} className={'inline-flex items-center justify-center rounded-xl text-zinc-300 '+className}><Icon name={icon}/></button>;
+}
+function Card({title,right,children,className=''}){
+  return (
+    <section className={'card '+className}>
+      {(title||right)&&<div className="flex items-center justify-between gap-2 mb-3">
+        <h2 className="font-semibold text-[15px] min-w-0">{title}</h2>
+        {right}
+      </div>}
+      {children}
+    </section>
+  );
+}
+// Keeps the typed text locally (so "7." survives) while saving on every keystroke.
+function NumField({label,value,onChange,placeholder,className='',aria}){
+  const [text,setText]=useState(value===0||value?String(value):'');
+  useEffect(()=>{ if(value===''||value==null){ if(text!==''&&text!=='.') setText(''); } else if(num(value)!==num(text)||text==='') setText(String(value)); },[value]);
+  const input=<input className="inp" type="text" inputMode="decimal" aria-label={aria||label||placeholder} placeholder={placeholder} value={text} onFocus={e=>e.target.select()}
+    onChange={e=>{const t=e.target.value.replace(',','.'); if(/^\d*\.?\d*$/.test(t)){setText(t); onChange(t===''||t==='.'?'':num(t));}}}/>;
+  return label?<label className={'block min-w-0 '+className}><span className="lbl">{label}</span>{input}</label>:<div className={'min-w-0 '+className}>{input}</div>;
+}
+function Field({label,value,onChange,type='text',placeholder,className=''}){
+  return <label className={'block min-w-0 '+className}><span className="lbl">{label}</span><input className="inp" type={type} value={value??''} placeholder={placeholder} onChange={e=>onChange(e.target.value)}/></label>;
+}
+function Select({label,value,onChange,options,className=''}){
+  return <label className={'block min-w-0 '+className}>{label&&<span className="lbl">{label}</span>}<select aria-label={label} className="inp" value={value} onChange={e=>onChange(e.target.value)}>{options.map(o=>Array.isArray(o)?<option key={o[0]} value={o[0]}>{o[1]}</option>:<option key={o} value={o}>{o}</option>)}</select></label>;
+}
+function Seg({options,value,onChange,className=''}){
+  return <div className={'flex bg-zinc-900 rounded-xl p-0.5 gap-0.5 '+className}>
+    {options.map(o=>{const [v,l]=Array.isArray(o)?o:[o,o]; return <button type="button" key={v} aria-pressed={value===v} onClick={()=>onChange(v)} className={'flex-1 rounded-[10px] text-sm px-1 '+(value===v?'bg-zinc-700 text-white font-semibold':'text-zinc-400')}>{l}</button>;})}
+  </div>;
+}
+function Modal({title,onClose,children,footer}){
+  return (
+    <div className="fixed inset-0 z-50 bg-black flex flex-col" role="dialog" aria-modal="true" aria-label={title}>
+      <div className="safe-top border-b border-zinc-900">
+        <div className="max-w-lg mx-auto flex items-center justify-between px-4 py-2"><h2 className="font-semibold text-lg truncate">{title}</h2><IconBtn icon="X" label="Close" onClick={onClose}/></div>
+      </div>
+      <div className="flex-1 overflow-y-auto overscroll-contain"><div className="max-w-lg mx-auto p-4">{children}</div></div>
+      {footer&&<div className="safe-bot border-t border-zinc-900"><div className="max-w-lg mx-auto p-3 flex gap-2">{footer}</div></div>}
+    </div>
+  );
+}
+function Bar({value,target,color='#f4f4f5',height=10}){
+  const p=target>0?Math.min(100,value/target*100):0;
+  return <div className="w-full bg-zinc-800 rounded-full overflow-hidden" style={{height}}><div style={{width:p+'%',height:'100%',background:color,transition:'width .3s'}}/></div>;
+}
+function Ring({label,value,target,unit,color}){
+  const r=30,c=2*Math.PI*r,p=target>0?Math.min(1,value/target):0, left=Math.round(target-value);
+  return (
+    <div className="flex flex-col items-center text-center min-w-0">
+      <svg viewBox="0 0 72 72" className="w-full max-w-[86px]">
+        <circle cx="36" cy="36" r={r} fill="none" stroke="#27272a" strokeWidth="8"/>
+        <circle cx="36" cy="36" r={r} fill="none" stroke={left<0?'#f87171':color} strokeWidth="8" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c*(1-p)} transform="rotate(-90 36 36)"/>
+        <text x="36" y="40" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="800">{Math.round(value)}</text>
+      </svg>
+      <div className="text-xs font-bold mt-1">{label}</div>
+      <div className="text-[11px] text-zinc-400">of {Math.round(target)}{unit}</div>
+      <div className={'text-[11px] font-bold '+(left<0?'text-red-400':'text-zinc-200')}>{left<0?`${-left}${unit} over`:`${left}${unit} left`}</div>
+    </div>
+  );
+}
+function Stat({label,value,sub}){
+  return <div className="bg-zinc-900 rounded-2xl p-3 min-w-0"><div className="text-[11px] text-zinc-400">{label}</div><div className="text-xl font-semibold truncate">{value}</div>{sub&&<div className="text-[11px] text-zinc-400">{sub}</div>}</div>;
+}
+const Empty = ({children}) => <p className="text-sm text-zinc-400 py-2">{children}</p>;
+
+function ChartBox({type='line',data,options={},height=220,empty}){
+  const ref=useRef(null);
+  const has=data.datasets.some(d=>d.data.some(v=>v!=null));
+  const sig=JSON.stringify([type,data,options]);
+  useEffect(()=>{
+    if(!has||!window.Chart||!ref.current) return;
+    let chart;
+    try{
+      const scales={x:{ticks:{color:'#a1a1aa',maxTicksLimit:7,maxRotation:0},grid:{color:'#1f1f23'}},y:{ticks:{color:'#a1a1aa'},grid:{color:'#27272a'}}};
+      Object.entries(options.scales||{}).forEach(([k,v])=>{scales[k]={...(scales[k]||{ticks:{color:'#a1a1aa'}}),...v};});
+      chart=new window.Chart(ref.current,{type,data:clone(data),options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},
+        plugins:{legend:{labels:{color:'#e4e4e7',boxWidth:12}}},...options,scales}});
+    }catch(e){ console.error(e); }
+    return ()=>{ try{chart&&chart.destroy();}catch(e){} };
+  },[sig]);
+  if(!has) return <Empty>{empty||'No data yet.'}</Empty>;
+  if(!window.Chart) return <Empty>Charts could not load. Reconnect and reload.</Empty>;
+  return <div style={{height,position:'relative'}}><canvas ref={ref}/></div>;
+}
+const line = (label,data,color,extra={}) => ({label,data,borderColor:color,backgroundColor:color,borderWidth:2,pointRadius:3,tension:.25,spanGaps:true,...extra});
+
+class Boundary extends React.Component{
+  constructor(p){super(p);this.state={err:null};}
+  static getDerivedStateFromError(err){return {err};}
+  render(){
+    if(!this.state.err) return this.props.children;
+    return <div className="card"><h2 className="font-bold text-red-400 mb-2">Something went wrong on this screen</h2>
+      <p className="text-sm text-zinc-300 mb-3">Your data is still saved. {String(this.state.err.message||this.state.err)}</p>
+      <div className="flex gap-2"><button className="btn" onClick={()=>this.setState({err:null})}>Retry</button>
+      <button className="btn btn-p" onClick={()=>{try{saveFile('ironlog-raw-backup.json',localStorage.getItem(STORE_KEY)||'{}','application/json');}catch(e){}}}>Save raw data</button></div></div>;
+  }
+}
+
+/* ================= FILES / AUDIO / NETWORK ================= */
+async function saveFile(name,text,mime){
+  try{
+    const file=new File([text],name,{type:mime});
+    if(navigator.canShare&&navigator.canShare({files:[file]})&&/iP(hone|ad|od)/.test(navigator.userAgent)){
+      await navigator.share({files:[file]}); return true;
+    }
+  }catch(e){ if(e&&e.name==='AbortError') return false; }
+  const url=URL.createObjectURL(new Blob([text],{type:mime}));
+  const a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+  return true;
+}
+let audioCtx=null;
+function unlockAudio(){ try{ const C=window.AudioContext||window.webkitAudioContext; if(!C) return; if(!audioCtx) audioCtx=new C(); if(audioCtx.state!=='running') audioCtx.resume(); }catch(e){} }
+function beep(){
+  try{
+    if(!audioCtx) return;
+    [0,.25,.5].forEach((t,i)=>{
+      const o=audioCtx.createOscillator(),g=audioCtx.createGain(),at=audioCtx.currentTime+t;
+      o.frequency.value=i===2?1320:880; g.gain.setValueAtTime(.35,at); g.gain.exponentialRampToValueAtTime(.001,at+.2);
+      o.connect(g); g.connect(audioCtx.destination); o.start(at); o.stop(at+.21);
+    });
+    navigator.vibrate&&navigator.vibrate([200,100,200]);
+  }catch(e){}
+}
+
+// Open Food Facts reports *_100g mass nutrients in grams.
+const OFF_MAP = {fiber:['fiber',1],sodium:['sodium',1e3],potassium:['potassium',1e3],calcium:['calcium',1e3],iron:['iron',1e3],magnesium:['magnesium',1e3],zinc:['zinc',1e3],copper:['copper',1e3],manganese:['manganese',1e3],selenium:['selenium',1e6],
+  vitA:['vitamin-a',1e6],vitC:['vitamin-c',1e3],vitD:['vitamin-d',1e6],vitE:['vitamin-e',1e3],vitK:['vitamin-k',1e6],b1:['vitamin-b1',1e3],b2:['vitamin-b2',1e3],b3:['vitamin-pp',1e3],b5:['pantothenic-acid',1e3],b6:['vitamin-b6',1e3],b7:['biotin',1e6],b9:['vitamin-b9',1e6],b12:['vitamin-b12',1e6],
+  protein:['proteins',1],carbs:['carbohydrates',1],fat:['fat',1]};
+async function fetchBarcode(code){
+  const clean=String(code).replace(/\D/g,'');
+  if(clean.length<6) throw new Error('Enter the full barcode number.');
+  let res;
+  try{ res=await fetch(`https://world.openfoodfacts.org/api/v0/product/${clean}.json`); }
+  catch(e){ throw new Error('Could not reach Open Food Facts. Check your connection or enter the food manually.'); }
+  if(res.status===404) throw new Error('Product not found. Enter it manually or scan the label with AI.');
+  if(!res.ok) throw new Error(`Open Food Facts is busy (${res.status}). Try again shortly.`);
+  const data=await res.json().catch(()=>null);
+  if(!data||data.status!==1||!data.product) throw new Error('Product not found. Enter it manually or scan the label with AI.');
+  const p=data.product, m=p.nutriments||{};
+  const per100={};
+  let kcal=pos(m['energy-kcal_100g']);
+  if(!kcal) kcal=pos(m['energy-kj_100g']||m['energy_100g'])/4.184;
+  per100.calories=kcal;
+  Object.entries(OFF_MAP).forEach(([k,[off,mult]])=>{ per100[k]=pos(m[off+'_100g'])*mult; });
+  if(!per100.sodium&&pos(m['salt_100g'])) per100.sodium=pos(m['salt_100g'])*393.4;
+  per100.omega3=(pos(m['eicosapentaenoic-acid_100g'])+pos(m['docosahexaenoic-acid_100g']))*1e3;
+  return {name:p.product_name_en||p.product_name||`Product ${clean}`, brand:String(p.brands||'').split(',')[0], grams:pos(p.serving_quantity)||100, per100:cleanN(per100), missing:!kcal};
+}
+
+function shrinkImage(file){
+  return new Promise((resolve,reject)=>{
+    const url=URL.createObjectURL(file), img=new Image();
+    img.onload=()=>{
+      const k=Math.min(1,1600/Math.max(img.width,img.height));
+      const c=document.createElement('canvas'); c.width=Math.max(1,Math.round(img.width*k)); c.height=Math.max(1,Math.round(img.height*k));
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(url); resolve(c.toDataURL('image/jpeg',.85).split(',')[1]);
+    };
+    img.onerror=()=>{URL.revokeObjectURL(url); reject(new Error('That image could not be read. Try a JPEG or PNG.'));};
+    img.src=url;
+  });
+}
+async function geminiScan(base64,mode,settings){
+  if(!settings.apiKey.trim()) throw new Error('Add your Gemini API key in Stats → Settings first.');
+  const units=NUTRIENTS.map(n=>`${n.key} (${n.unit})`).join(', ');
+  const task = mode==='supplement'
+    ? 'Read this SUPPLEMENT FACTS label. Return exactly one item for ONE serving as printed, with product name, brand and serving size text.'
+    : 'If this is a meal, identify every distinct food on the plate and estimate each portion in grams. If it is a nutrition or supplement facts label, return one item for one labelled serving.';
+  const prompt=`${task} Give totals for each item's portion (not per 100 g). Units: ${units}. vitA is mcg RAE, b9 is mcg DFE, omega3 is EPA+DHA only. Convert IU and %DV to these units. Use 0 when a nutrient is absent or cannot be estimated. If there is no food or label, return an empty items array.`;
+  const props={name:{type:'STRING'},brand:{type:'STRING'},serving:{type:'STRING'},grams:{type:'NUMBER'}};
+  NKEYS.forEach(k=>{props[k]={type:'NUMBER'};});
+  const parsed=await geminiCall(settings,{contents:[{role:'user',parts:[{text:prompt},{inlineData:{mimeType:'image/jpeg',data:base64}}]}],
+    schema:{type:'OBJECT',properties:{items:{type:'ARRAY',items:{type:'OBJECT',properties:props,required:['name','grams',...NKEYS]}}},required:['items']}});
+  const items=arr(parsed.items).map(i=>({name:String(i.name||'Food'),brand:String(i.brand||''),serving:String(i.serving||''),grams:pos(i.grams),n:cleanN(i)}));
+  if(!items.length) throw new Error('No food or label was detected. Retake the photo or enter it manually.');
+  return items;
+}
+async function geminiCall(settings,{contents,schema,system}){
+  if(!settings.apiKey.trim()) throw new Error('Add your Gemini API key in Stats → Settings first.');
+  const body=JSON.stringify({contents,...(system?{systemInstruction:{parts:[{text:system}]}}:{}),generationConfig:{responseMimeType:'application/json',responseSchema:schema}});
+  const models=[...new Set([settings.model.trim()||'gemini-2.5-flash','gemini-3.5-flash-lite','gemini-3.8-flash'])];
+  let lastErr='';
+  for(const model of models){
+    let res;
+    const ctl=new AbortController(), timer=setTimeout(()=>ctl.abort(),60000);
+    try{
+      res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':settings.apiKey.trim()},body,signal:ctl.signal});
+    }catch(e){ throw new Error(e.name==='AbortError'?'Gemini took too long. Try again.':'Could not reach Gemini. Check your connection.'); }
+    finally{ clearTimeout(timer); }
+    const json=await res.json().catch(()=>({}));
+    if(!res.ok){
+      lastErr=(json.error&&json.error.message)||`HTTP ${res.status}`;
+      if(res.status===404) continue;                      // model not available to this key: try the next
+      if(res.status===429) throw new Error('Gemini rate limit reached. Wait a minute and retry.');
+      throw new Error('Gemini error: '+lastErr);
+    }
+    const parts=json?.candidates?.[0]?.content?.parts||[];
+    const text=parts.filter(p=>!p.thought).map(p=>p.text||'').join('').trim().replace(/^```(json)?|```$/g,'').trim();
+    let parsed; try{ parsed=JSON.parse(text); }catch(e){ throw new Error('Gemini returned no readable result. It may have declined this request.'); }
+    if(!isObj(parsed)) throw new Error('Gemini returned an unexpected result. Try again.');
+    return parsed;
+  }
+  throw new Error('No Gemini model was available: '+lastErr);
+}
+/* ================= TAB 1: HUB ================= */
+function Water({S,update,date}){
+  const [custom,setCustom]=useState('');
+  const ml=S.settings.waterUnit==='ml';
+  const log=getDay(S,date).water, total=log.reduce((a,b)=>a+b,0), target=pos(S.settings.targets.water);
+  const show=oz=>ml?Math.round(oz*OZ):round(oz,1);
+  const add=oz=>{ if(oz>0) update(s=>{ensureDay(s,date).water.push(oz);}); };
+  const quick=ml?[250,500,750,1000]:[8,16,24,32];
+  return (
+    <Card title="Hydration" icon="Droplet" right={<button className="btn" disabled={!log.length} onClick={()=>update(s=>{ensureDay(s,date).water.pop();})}><Icon name="Undo2" size={16}/>Undo</button>}>
+      <div className="flex items-baseline gap-2 mb-2"><span className="text-3xl font-semibold text-sky-400">{show(total)}</span><span className="text-zinc-400">/ {show(target)} {ml?'mL':'oz'}</span></div>
+      <Bar value={total} target={target} color="#38bdf8" height={16}/>
+      <div className="grid grid-cols-4 gap-2 mt-3">{quick.map(q=><button key={q} className="btn !px-1" onClick={()=>add(ml?q/OZ:q)}>+{q}{ml?'':' oz'}</button>)}</div>
+      <div className="flex gap-2 mt-2"><NumField className="flex-1" placeholder={`Custom ${ml?'mL':'oz'}`} value={custom} onChange={setCustom}/><button className="btn" onClick={()=>{add(ml?pos(custom)/OZ:pos(custom));setCustom('');}}>Add</button></div>
+    </Card>
+  );
+}
+function SleepCard({S,update,date}){
+  const sl=getDay(S,date).sleep, hrs=sleepHours(sl), target=pos(S.settings.targets.sleep);
+  const set=(k,v)=>update(s=>{ensureDay(s,date).sleep[k]=v;});
+  const days=lastN(date,7), data=days.map(d=>{const h=sleepHours(getDay(S,d).sleep); return h==null?null:round(h,2);});
+  return (
+    <Card title="Sleep & Recovery" icon="Moon" right={<span className="font-semibold text-violet-300">{hrs==null?'—':`${Math.floor(hrs)}h ${Math.round(hrs%1*60)}m`}</span>}>
+      <div className="grid grid-cols-2 gap-2">
+        <Field label="Bedtime (night before)" type="time" value={sl.bed} onChange={v=>set('bed',v)}/>
+        <Field label="Wake-up" type="time" value={sl.wake} onChange={v=>set('wake',v)}/>
+      </div>
+      <span className="lbl mt-3">Sleep quality</span>
+      <div className="grid grid-cols-5 gap-2 mb-3">{[1,2,3,4,5].map(q=><button key={q} className={'btn '+(num(sl.quality)===q?'btn-p':'')} onClick={()=>set('quality',num(sl.quality)===q?0:q)}>{q}</button>)}</div>
+      <ChartBox type="bar" height={150} empty="Log bed and wake times to see your week." data={{labels:days.map(short),datasets:[{label:`Hours (target ${target})`,data,backgroundColor:data.map(h=>h>=target?'#a78bfa':'#6d28d9')}]}} options={{scales:{y:{beginAtZero:true,suggestedMax:target+1}}}}/>
+    </Card>
+  );
+}
+function StepsCard({S,update,date}){
+  const d=getDay(S,date), b=dayBurn(S,date), t=S.settings.targets;
+  const set=(k,v)=>update(s=>{ensureDay(s,date)[k]=v;});
+  return (
+    <Card title="Steps & Activity" icon="Footprints">
+      <div className="grid grid-cols-2 gap-2">
+        <NumField label="Steps" value={d.steps} onChange={v=>set('steps',v)} placeholder="0"/>
+        <NumField label="Active kcal override" value={d.activeOverride} onChange={v=>set('activeOverride',v)} placeholder="Auto"/>
+      </div>
+      <div className="mt-3 text-sm flex justify-between"><span>Steps</span><span className="text-zinc-300">{fmt(pos(d.steps))} / {fmt(t.steps)}</span></div>
+      <Bar value={pos(d.steps)} target={pos(t.steps)} color="#fbbf24"/>
+      <div className="mt-2 text-sm flex justify-between"><span>Active burn {b.manual&&'(manual)'}</span><span className="text-zinc-300">{b.total} / {fmt(t.burn)} kcal</span></div>
+      <Bar value={b.total} target={pos(t.burn)} color="#fb7185"/>
+      <p className="text-xs text-zinc-400 mt-2">Estimates: steps {b.stepCal} + lifting {b.liftCal} + cardio {b.cardioCal} kcal. {S.settings.dedupeSteps&&'Walk and run cardio minutes are subtracted from steps to limit double counting. '}An override replaces the total.</p>
+    </Card>
+  );
+}
+function Hub({S,update,date,go}){
+  const {total}=dayNutrition(S,date), burn=dayBurn(S,date), t=S.settings.targets;
+  const eaten=Math.round(total.calories||0), net=eaten-burn.total, resting=pos(S.settings.restingCal);
+  const taken=Object.keys(getDay(S,date).supps).length;
+  const quick=[['Dumbbell','Workout','train','workout'],['ScanBarcode','Barcode','fuel','barcode'],['Camera','Meal photo','fuel','photo'],['Scale','Weigh in','body','weigh'],['Pill',`Supps ${taken}/${S.supplements.length}`,'fuel','supps']];
+  const left=Math.round(t.calories-eaten);
+  return (<>
+    <Card>
+      <div className="text-center pt-1">
+        <div className={'text-5xl font-light tracking-tight '+(left<0?'text-red-400':'')}>{Math.abs(left).toLocaleString()}</div>
+        <div className="text-sm text-zinc-400">kcal {left<0?'over':'left'} of {fmt(t.calories)}</div>
+      </div>
+      <div className="my-4"><Bar value={eaten} target={pos(t.calories)} height={4} color={left<0?'#f87171':'#f4f4f5'}/></div>
+      <div className="grid grid-cols-4 text-center">{[['Eaten',eaten],['Burned',burn.total],['Net',net],['Protein',`${Math.round(total.protein||0)}g`]].map(([l,v])=><div key={l}><div className="font-semibold">{v}</div><div className="text-[11px] text-zinc-500">{l}</div></div>)}</div>
+      {resting>0&&<p className="text-xs text-zinc-400 text-center mt-2">Energy balance with {resting} resting kcal: {net-resting>0?'+':''}{net-resting}</p>}
+    </Card>
+    <div className="grid grid-cols-5 mb-3">{quick.map(([i,l,tab,intent])=>
+      <button key={intent} className="flex flex-col items-center gap-1.5 text-[11px] text-zinc-400 py-1" onClick={()=>go(tab,intent)}><span className="w-12 h-12 rounded-full bg-zinc-900 flex items-center justify-center text-white"><Icon name={i}/></span>{l}</button>)}</div>
+    <Water S={S} update={update} date={date}/>
+    <SleepCard key={'s'+date} S={S} update={update} date={date}/>
+    <StepsCard key={'a'+date} S={S} update={update} date={date}/>
+  </>);
+}
+/* ================= RANKS ================= */
+const TIERS = [['Bronze','#c07a45'],['Silver','#c3c9d4'],['Gold','#e8b93c'],['Platinum','#5fd4c8'],['Diamond','#6fb7ff'],['Emerald','#2fcf73'],['Champion','#b57bff'],['Olympian','#ff6b4a']];
+const LADDER = [.23,.33,.43,.53,.64,.76,.87,1];
+// Olympian-tier estimated 1RM as a multiple of bodyweight (male baseline). Dumbbell lifts are per dumbbell.
+const TOP = {'Barbell Bench Press':2.2,'Incline Barbell Press':1.85,'Dumbbell Bench Press':.9,'Incline Dumbbell Press':.8,'Machine Chest Press':2.2,'Cable Fly':.7,'Pec Deck':1.6,
+  'Deadlift':3.4,'Barbell Row':1.9,'Pendlay Row':1.8,'Dumbbell Row':1,'Chest-Supported Row':1.6,'Seated Cable Row':1.8,'Lat Pulldown':1.7,'Straight-Arm Pulldown':.8,'T-Bar Row':2,
+  'Overhead Press':1.45,'Seated Dumbbell Press':.65,'Machine Shoulder Press':1.6,'Dumbbell Lateral Raise':.35,'Cable Lateral Raise':.3,'Rear Delt Fly':.35,'Face Pull':.9,'Barbell Shrug':2.8,
+  'Barbell Curl':1,'Dumbbell Curl':.45,'Incline Dumbbell Curl':.4,'Hammer Curl':.5,'Preacher Curl':.85,'Cable Curl':.9,
+  'Close-Grip Bench Press':1.9,'Triceps Pushdown':1,'Overhead Triceps Extension':.8,'Skull Crusher':.9,
+  'Back Squat':3,'Front Squat':2.4,'Hack Squat':3.5,'Leg Press':5.5,'Bulgarian Split Squat':.8,'Walking Lunge':.8,'Leg Extension':2,
+  'Romanian Deadlift':2.8,'Hip Thrust':4,'Lying Leg Curl':1.2,'Seated Leg Curl':1.4,'Good Morning':1.8,'Standing Calf Raise':3.2,'Seated Calf Raise':2,'Cable Crunch':1.6};
+// Rep standards (seconds for Plank).
+const REPS = {'Pull-Up':[1,4,8,12,16,20,25,30],'Chin-Up':[1,5,9,13,17,22,27,33],'Weighted Dip':[1,6,12,18,25,32,40,50],'Push-Up':[5,15,25,35,45,60,75,100],
+  'Hanging Leg Raise':[3,6,10,15,20,25,30,40],'Ab Wheel Rollout':[3,6,10,15,20,28,36,45],'Back Extension':[8,15,20,28,35,45,55,70],'Glute Bridge':[10,18,25,35,45,60,75,100],'Plank':[30,60,90,120,180,240,300,420]};
+const LOWER = ['Quads','Hamstrings & Glutes','Calves'];
+const GAIN = [0,5,10,18,28,40,55,75];   // custom lifts: % improvement on your first session
+
+function liftScore(S,name,muscle,h){          // h = one session from exHistory
+  const female=S.profile.sex==='female', bw=bodyWeight(S,h.date);
+  if(REPS[name]){
+    const loaded=['Pull-Up','Chin-Up','Weighted Dip'].includes(name);
+    const value=Math.max(0,...h.sets.map(s=>{const r=pos(s.r); return loaded&&pos(s.w)?Math.max(r,Math.round(30*((bw+pos(s.w))*(1+Math.min(r,12)/30)/bw-1))):r;}));
+    const f=female&&name!=='Plank'?(loaded?.55:.75):1;
+    return {value,steps:REPS[name].map(x=>Math.ceil(x*f)),unit:name==='Plank'?'sec':loaded?'rep score':'reps'};
+  }
+  const value=Math.max(0,...h.sets.map(s=>e1rm(s.w,Math.min(pos(s.r),12))));   // high-rep sets overstate 1RM
+  if(TOP[name]){
+    const f=female?(LOWER.includes(muscle)?.75:.65):1;
+    return {value,steps:LADDER.map(x=>Math.round(TOP[name]*x*f*bw)),unit:'lb e1RM'};
+  }
+  return null;
+}
+function liftRank(S,exId,name,muscle,workouts=S.workouts){
+  const hist=exHistory(workouts,exId); if(!hist.length) return null;
+  let best=null;
+  if(REPS[name]||TOP[name]){
+    hist.forEach(h=>{const x=liftScore(S,name,muscle,h), tier=x.steps.filter(v=>x.value>=v).length-1;
+      if(x.value&&(!best||tier>best.tier||(tier===best.tier&&x.value>best.value))) best={...x,tier};});
+  }else{
+    const metric=h=>h.best1||h.maxR, first=metric(hist[0]), top=Math.max(...hist.map(metric));
+    const value=first?Math.round((top/first-1)*100):0;
+    best={value,steps:GAIN,unit:'% gain',tier:GAIN.filter(v=>value>=v).length-1,progressOnly:true};
+  }
+  return best;
+}
+function cardioRank(S,modality){
+  const list=S.cardio.filter(c=>c.modality===modality); if(!list.length) return null;
+  if(modality==='Running'){
+    const paces=list.filter(c=>pos(c.distance)>=1&&pos(c.minutes)).map(c=>pos(c.minutes)/pos(c.distance));
+    if(paces.length){
+      const value=Math.min(...paces), steps=[12,10.5,9,8,7,6.25,5.5,4.75].map(x=>S.profile.sex==='female'?x*1.13:x);
+      return {value:round(value,2),steps:steps.map(x=>round(x,2)),unit:'min/mile',lower:true,tier:steps.filter(v=>value<=v).length-1};
+    }
+  }
+  const value=Math.max(...list.map(c=>pos(c.minutes))), steps=[10,20,30,45,60,75,90,120];
+  return {value,steps,unit:'min session',tier:steps.filter(v=>value>=v).length-1};
+}
+function rankUps(S,w){
+  const out=[];
+  w.exercises.forEach(e=>{
+    const before=liftRank(S,e.exId,e.name,e.muscle), after=liftRank(S,e.exId,e.name,e.muscle,[...S.workouts,w]);
+    if(after&&after.tier>=0&&after.tier>(before?before.tier:-1)) out.push({name:e.name,tier:after.tier});
+  });
+  return out;
+}
+// Original badge: a hexagon in the tier colour with one pip per level inside the tier set.
+function Emblem({tier,size=36}){
+  const color=tier<0?'#3f3f46':TIERS[tier][1];
+  return (
+    <svg width={size} height={size} viewBox="0 0 40 40" className="shrink-0" role="img" aria-label={tier<0?'Unranked':TIERS[tier][0]}>
+      <path d="M20 2 36 11V29L20 38 4 29V11Z" fill={color} fillOpacity=".16" stroke={color} strokeWidth="2" strokeLinejoin="round"/>
+      <text x="20" y="25.5" textAnchor="middle" fontSize="15" fontWeight="700" fill={color}>{tier<0?'–':tier+1}</text>
+    </svg>
+  );
+}
+const nextText = r => {
+  if(r.tier>=7) return 'Top rank reached';
+  const target=r.steps[r.tier+1], gap=round(Math.abs(target-r.value),r.lower?2:0);
+  return `${fmt(gap)} ${r.unit} ${r.lower?'faster':'more'} to ${TIERS[r.tier+1][0]}`;
+};
+function RankLine({S,exId,name,muscle}){
+  const r=liftRank(S,exId,name,muscle);
+  if(!r) return <p className="text-xs text-zinc-500">Unranked: finish a session to place.</p>;
+  return <div className="flex items-center gap-2"><Emblem tier={r.tier} size={26}/><span className="text-xs text-zinc-400"><b className="text-zinc-100">{r.tier<0?'Unranked':TIERS[r.tier][0]}</b> · {nextText(r)}</span></div>;
+}
+function Ranks({S,update,onSelect}){
+  const [info,setInfo]=useState(false);
+  const lifts=[...new Map(S.workouts.flatMap(w=>w.exercises).map(e=>[e.exId,e])).values()]
+    .map(e=>({id:e.exId,name:e.name,muscle:e.muscle,r:liftRank(S,e.exId,e.name,e.muscle)})).filter(x=>x.r).sort((a,b)=>b.r.tier-a.r.tier);
+  const cardio=Object.keys(MODALITIES).map(m=>({name:m,r:cardioRank(S,m)})).filter(x=>x.r);
+  const strength=lifts.filter(x=>!x.r.progressOnly);
+  const overall=strength.length?Math.floor(avg(strength.map(x=>x.r.tier+1)))-1:-1;
+  const row=(x,key,click)=>(
+    <button key={key} className="w-full flex items-center gap-3 text-left py-2 border-b border-zinc-900" onClick={click} disabled={!click} style={{opacity:1}}>
+      <Emblem tier={x.r.tier}/>
+      <div className="flex-1 min-w-0">
+        <div className="flex justify-between gap-2"><span className="truncate font-medium">{x.name}</span><span className="text-xs shrink-0" style={{color:x.r.tier<0?'#a1a1aa':TIERS[x.r.tier][1]}}>{x.r.tier<0?'Unranked':TIERS[x.r.tier][0]}</span></div>
+        <div className="my-1"><Bar height={3} color={TIERS[Math.min(7,x.r.tier+1)][1]} value={x.r.tier>=7?1:x.r.lower?x.r.steps[x.r.tier+1]/x.r.value:x.r.value-(x.r.steps[x.r.tier]||0)} target={x.r.tier>=7||x.r.lower?1:x.r.steps[x.r.tier+1]-(x.r.steps[x.r.tier]||0)}/></div>
+        <div className="text-[11px] text-zinc-500">{fmt(x.r.value)} {x.r.unit} · {nextText(x.r)}{x.r.progressOnly?' · progress rank':''}</div>
+      </div>
+    </button>
+  );
+  return (<>
+    <Card>
+      <div className="flex items-center gap-4">
+        <Emblem tier={overall} size={64}/>
+        <div><div className="text-xs text-zinc-400">Overall strength rank</div><div className="text-2xl font-semibold">{overall<0?'Unranked':TIERS[overall][0]}</div><div className="text-xs text-zinc-500">{strength.length} ranked lift{strength.length===1?'':'s'}</div></div>
+      </div>
+      <div className="flex justify-between mt-4">{TIERS.map(([n],i)=><div key={n} className="flex flex-col items-center" style={{opacity:i<=overall?1:.45}}><Emblem tier={i} size={28}/><span className="text-[8px] text-zinc-400">{n}</span></div>)}</div>
+      <Select label="Rank standards" className="mt-3" value={S.profile.sex} onChange={v=>update(s=>{s.profile.sex=v;})} options={[['','Not set (uses male)'],['male','Male'],['female','Female']]}/>
+      <button className="text-xs text-zinc-400 underline" onClick={()=>setInfo(!info)}>How ranks work</button>
+      {info&&<p className="text-xs text-zinc-400">Lifts compare your best estimated 1RM (sets capped at 12 reps) with your bodyweight on that day. Bodyweight moves use reps. Custom exercises rank on % improvement. Cardio uses longest session, or best pace for runs of 1 mile or more. Enter dumbbell weight per hand. These thresholds are this app’s own game scale, not an official strength standard. Machines vary a lot between gyms.</p>}
+    </Card>
+    <Card title="Lifts">{lifts.length?lifts.map(x=>row(x,x.id,()=>onSelect(x.id))):<Empty>Finish a workout to get your first rank.</Empty>}</Card>
+    {cardio.length>0&&<Card title="Cardio">{cardio.map(x=>row(x,x.name))}</Card>}
+  </>);
+}
+/* ================= TAB 2: TRAIN ================= */
+const allExercises = S => [...S.customExercises,...EXERCISES];
+const exInfo = (S,id) => allExercises(S).find(e=>e.id===id) || {id,name:'Unknown exercise',muscle:'Other'};
+
+function ExercisePicker({S,update,onPick,onClose}){
+  const [q,setQ]=useState(''),[muscle,setMuscle]=useState('All'),[name,setName]=useState(''),[newM,setNewM]=useState('Chest');
+  const muscles=[...Object.keys(EX_RAW),'Other'];
+  const list=allExercises(S).filter(e=>(muscle==='All'||e.muscle===muscle)&&(e.name+' '+e.muscle).toLowerCase().includes(q.toLowerCase()));
+  const create=()=>{ const n=name.trim(); if(!n) return;
+    const ex={id:'c-'+uid(),name:n,muscle:newM}; update(s=>{s.customExercises.unshift(ex);}); onPick(ex); };
+  return (
+    <Modal title="Add exercise" onClose={onClose}>
+      <div className="flex gap-2 mb-3"><input className="inp" placeholder="Search lifts" value={q} onChange={e=>setQ(e.target.value)}/><Select value={muscle} onChange={setMuscle} options={['All',...muscles]} className="w-40"/></div>
+      <div className="card">
+        <span className="lbl">+ Create custom exercise</span>
+        <input className="inp mb-2" placeholder="Exercise name" value={name} onChange={e=>setName(e.target.value)}/>
+        <div className="flex gap-2"><Select value={newM} onChange={setNewM} options={muscles} className="flex-1"/><button className="btn btn-p" disabled={!name.trim()} onClick={create}>Create</button></div>
+      </div>
+      {list.map(e=><button key={e.id} className="w-full text-left flex justify-between items-center border-b border-zinc-900 py-3" onClick={()=>onPick(e)}><span className="font-semibold">{e.name}</span><span className="text-xs text-zinc-200">{e.muscle}</span></button>)}
+      {!list.length&&<Empty>No matches. Create it above.</Empty>}
+    </Modal>
+  );
+}
+
+function RoutineEditor({S,update,routine,onClose}){
+  const [r,setR]=useState(()=>clone(routine)),[pick,setPick]=useState(false);
+  const change=fn=>setR(prev=>{const n=clone(prev);fn(n);return n;});
+  const move=(i,d)=>change(n=>{const j=i+d; if(j<0||j>=n.exercises.length) return; [n.exercises[i],n.exercises[j]]=[n.exercises[j],n.exercises[i]];});
+  const save=()=>{ update(s=>{ const clean={...r,name:r.name.trim()||'Routine'}; const i=s.routines.findIndex(x=>x.id===r.id); if(i<0) s.routines.push(clean); else s.routines[i]=clean; }); onClose(); };
+  return (<>
+    <Modal title="Edit routine" onClose={onClose} footer={<><button className="btn flex-1" onClick={onClose}>Cancel</button><button className="btn btn-p flex-1" onClick={save}>Save routine</button></>}>
+      <Field label="Routine name" value={r.name} onChange={v=>change(n=>{n.name=v;})} className="mb-3"/>
+      {r.exercises.map((x,i)=>(
+        <div key={i} className="card">
+          <div className="flex items-center justify-between"><b className="min-w-0 truncate">{exInfo(S,x.exId).name}</b>
+            <div className="flex"><IconBtn icon="ArrowUp" label="Move up" onClick={()=>move(i,-1)}/><IconBtn icon="ArrowDown" label="Move down" onClick={()=>move(i,1)}/><IconBtn icon="Trash2" label="Remove" className="!text-red-400" onClick={()=>change(n=>{n.exercises.splice(i,1);})}/></div></div>
+          <div className="grid grid-cols-3 gap-2">
+            <NumField label="Sets" value={x.sets} onChange={v=>change(n=>{n.exercises[i].sets=v;})}/>
+            <Field label="Rep target" value={x.reps} onChange={v=>change(n=>{n.exercises[i].reps=v;})}/>
+            <NumField label="Rest (s)" value={x.rest??''} placeholder={String(S.settings.rest)} onChange={v=>change(n=>{n.exercises[i].rest=v;})}/>
+          </div>
+        </div>
+      ))}
+      <button className="btn w-full" onClick={()=>setPick(true)}><Icon name="Plus"/>Add exercise</button>
+    </Modal>
+    {pick&&<ExercisePicker S={S} update={update} onClose={()=>setPick(false)} onPick={e=>{change(n=>{n.exercises.push({exId:e.id,sets:3,reps:'8-12'});});setPick(false);}}/>}
+  </>);
+}
+
+// Shared by the live workout and by editing a saved one.
+function SetTable({ex,prev,onChange,onCheck}){
+  const set=(i,k,v)=>onChange(x=>{x.sets[i][k]=v;});
+  return (<div>
+    <div className="grid grid-cols-[24px_minmax(0,1.3fr)_1fr_1fr_1fr_44px] gap-1.5 text-[11px] font-medium text-zinc-400 mb-1 text-center"><span>#</span><span>Last</span><span>Lbs</span><span>Reps</span><span>RPE/RIR</span><span>Done</span></div>
+    {ex.sets.map((s,i)=>{
+      const p=prev&&prev.sets[i];
+      return (
+        <div key={s.id||i} className={'grid grid-cols-[24px_minmax(0,1.3fr)_1fr_1fr_1fr_44px] gap-1.5 items-center mb-1.5 rounded-xl '+(s.done?'bg-zinc-900':'')}>
+          <span className="text-center font-bold text-sm">{i+1}</span>
+          <button className="text-xs text-zinc-300 text-center leading-tight !min-w-0" disabled={!p} aria-label="Copy last session set" onClick={()=>onChange(x=>{x.sets[i].w=p.w;x.sets[i].r=p.r;})}>{p?`${p.w||'BW'}×${p.r}`:'—'}</button>
+          <NumField aria="Weight" value={s.w} onChange={v=>set(i,'w',v)} placeholder={p?String(p.w??''):''}/>
+          <NumField aria="Reps" value={s.r} onChange={v=>set(i,'r',v)} placeholder={p?String(p.r??''):''}/>
+          <NumField aria="RPE or RIR" value={s.rpe} onChange={v=>set(i,'rpe',v)}/>
+          <button aria-label={s.done?'Uncheck set':'Complete set'} className={'rounded-xl border flex items-center justify-center '+(s.done?'bg-white text-black border-white':'border-zinc-600 text-zinc-500')} onClick={()=>onCheck(i,p)}><Icon name="Check"/></button>
+        </div>
+      );
+    })}
+    <div className="flex gap-2 mt-2">
+      <button className="btn flex-1" onClick={()=>onChange(x=>{const l=x.sets[x.sets.length-1]||{};x.sets.push({id:uid(),w:l.w??'',r:l.r??'',rpe:'',done:false});})}><Icon name="Plus" size={16}/>Set</button>
+      <button className="btn flex-1" disabled={!ex.sets.length} onClick={()=>onChange(x=>{x.sets.pop();})}><Icon name="Minus" size={16}/>Set</button>
+    </div>
+  </div>);
+}
+
+function Elapsed({since}){
+  const [,tick]=useState(0);
+  useEffect(()=>{const t=setInterval(()=>tick(x=>x+1),1000);return ()=>clearInterval(t);},[]);
+  const s=Math.max(0,Math.floor((Date.now()-since)/1000));
+  return <span className="font-mono font-semibold text-xl">{s>=3600?Math.floor(s/3600)+':':''}{pad(Math.floor(s/60)%60)}:{pad(s%60)}</span>;
+}
+
+function ActiveWorkout({S,update,onFinished}){
+  const a=S.active,[pick,setPick]=useState(false),[mins,setMins]=useState('');
+  useEffect(()=>{ // keep the screen awake while training, where supported
+    let lock=null,gone=false;
+    const req=()=>{ if(navigator.wakeLock&&document.visibilityState==='visible') navigator.wakeLock.request('screen').then(l=>{ if(gone) l.release(); else lock=l; }).catch(()=>{}); };
+    req(); document.addEventListener('visibilitychange',req);
+    return ()=>{gone=true;document.removeEventListener('visibilitychange',req); lock&&lock.release().catch(()=>{});};
+  },[]);
+  const backdated=a.date!==today();
+  const finish=()=>{
+    const exercises=a.exercises.map(e=>({...e,sets:e.sets.filter(s=>s.done&&pos(s.r)>0)})).filter(e=>e.sets.length);
+    if(!exercises.length){ alert('Check off at least one set with reps before finishing, or discard the workout.'); return; }
+    const open=a.exercises.reduce((n,e)=>n+e.sets.filter(s=>!s.done).length,0);
+    if(open&&!confirm(`${open} unchecked set(s) will not be saved. Finish anyway?`)) return;
+    const elapsed=Math.max(1,Math.round((Date.now()-a.startedAt)/60000));
+    const durationMin=pos(mins)||(backdated||elapsed>240?60:elapsed);
+    const w={...a,exercises,durationMin,calories:metCal(5,bodyWeight(S,a.date),durationMin)};
+    w.prs=findPRs(w,S.workouts.filter(x=>x.date<=w.date));
+    w.rankUps=rankUps(S,w);
+    update(s=>{s.workouts.push(w);s.active=null;s.restEnd=0;});
+    onFinished(w);
+  };
+  const check=(ei,i,p)=>{
+    unlockAudio();
+    update(s=>{
+      const ex=s.active.exercises[ei], st=ex.sets[i];
+      if(st.done){st.done=false;s.restEnd=0;return;}
+      if(st.w===''&&p) st.w=p.w;
+      if(st.r===''&&p) st.r=p.r;
+      if(!pos(st.r)) return;
+      st.done=true;
+      const rest=pos(ex.rest)||pos(s.settings.rest)||90;
+      s.restEnd=Date.now()+rest*1000; s.restTotal=rest;
+    });
+  };
+  return (<>
+    <div className="card flex items-center justify-between gap-2">
+      <div className="min-w-0"><div className="font-semibold truncate">{a.name}</div><div className="text-xs text-zinc-400">Logging to {nice(a.date)}</div></div>
+      <Elapsed since={a.startedAt}/>
+    </div>
+    {a.exercises.map((ex,ei)=>{
+      const hist=exHistory(S.workouts.filter(w=>w.date<=a.date),ex.exId), prev=hist[hist.length-1];
+      const best=Math.max(0,...hist.map(h=>h.best1));
+      return (
+        <Card key={ex.key||ei} title={ex.name} right={<IconBtn icon="Trash2" label="Remove exercise" className="!text-red-400" onClick={()=>confirm(`Remove ${ex.name}?`)&&update(s=>{s.active.exercises.splice(ei,1);})}/>}>
+          <div className="-mt-2 mb-1"><RankLine S={S} exId={ex.exId} name={ex.name} muscle={ex.muscle}/></div>{ex.note&&<p className="text-xs text-zinc-300 mb-1">{ex.note}</p>}<p className="text-xs text-zinc-400 mb-2">{ex.muscle}{ex.target?` · target ${ex.target} reps`:''}{prev?` · last ${short(prev.date)} · best e1RM ${fmt(best)} lb`:' · no history yet'}</p>
+          <SetTable ex={ex} prev={prev} onChange={fn=>update(s=>{fn(s.active.exercises[ei]);})} onCheck={(i,p)=>check(ei,i,p)}/>
+          <p className="text-[11px] text-zinc-500 mt-1">Tap “Last” to copy it. Checking an empty set uses last session’s numbers.</p>
+        </Card>
+      );
+    })}
+    <button className="btn w-full mb-2" onClick={()=>setPick(true)}><Icon name="Plus"/>Add exercise</button>
+    <NumField label="Duration in minutes (blank = timer)" value={mins} onChange={setMins} placeholder={backdated?'60':'Auto'} className="mb-2"/>
+    <button className="btn btn-p w-full mb-2 !min-h-[56px] text-lg" onClick={finish}><Icon name="Flag"/>Finish Workout</button>
+    <button className="btn btn-d w-full mb-3" onClick={()=>confirm('Discard this workout? Logged sets will be lost.')&&update(s=>{s.active=null;s.restEnd=0;})}>Discard</button>
+    {pick&&<ExercisePicker S={S} update={update} onClose={()=>setPick(false)} onPick={e=>{update(s=>{s.active.exercises.push({key:uid(),exId:e.id,name:e.name,muscle:e.muscle,sets:[1,2,3].map(()=>({id:uid(),w:'',r:'',rpe:'',done:false}))});});setPick(false);}}/>}
+  </>);
+}
+
+function WorkoutEditor({S,update,workout,onClose}){
+  const [w,setW]=useState(()=>clone(workout));
+  const change=fn=>setW(p=>{const n=clone(p);fn(n);return n;});
+  const save=()=>{ update(s=>{const i=s.workouts.findIndex(x=>x.id===w.id); if(i>=0){ s.workouts[i]=w; w.prs=findPRs(w,chrono(s.workouts.filter(x=>x.id!==w.id&&x.date<=w.date))); }}); onClose(); };
+  return (
+    <Modal title="Edit workout" onClose={onClose} footer={<><button className="btn btn-d" onClick={()=>{if(confirm('Delete this workout?')){update(s=>{s.workouts=s.workouts.filter(x=>x.id!==w.id);});onClose();}}}>Delete</button><button className="btn btn-p flex-1" onClick={save}>Save changes</button></>}>
+      <div className="grid grid-cols-2 gap-2 mb-2">
+        <Field label="Name" value={w.name} onChange={v=>change(n=>{n.name=v;})}/>
+        <Field label="Date" type="date" value={w.date} onChange={v=>validDate(v)&&change(n=>{n.date=v;})}/>
+        <NumField label="Minutes" value={w.durationMin} onChange={v=>change(n=>{n.durationMin=v;})}/>
+        <NumField label="Calories" value={w.calories} onChange={v=>change(n=>{n.calories=v;})}/>
+      </div>
+      {w.exercises.map((ex,ei)=><Card key={ei} title={ex.name}><SetTable ex={ex} onChange={fn=>change(n=>{fn(n.exercises[ei]);})} onCheck={i=>change(n=>{const s=n.exercises[ei].sets[i];s.done=!s.done;})}/></Card>)}
+    </Modal>
+  );
+}
+
+function CardioForm({S,update,date}){
+  const blank={modality:'Incline Treadmill Walk',minutes:'',distance:'',hr:'',calories:''};
+  const [f,setF]=useState(blank),[editId,setEdit]=useState(null);
+  const set=(k,v)=>setF(p=>({...p,[k]:v}));
+  const est=metCal(MODALITIES[f.modality]||5,bodyWeight(S,date),f.minutes);
+  const save=()=>{
+    if(!pos(f.minutes)) return;
+    const manual=f.calories!=='';
+    update(s=>{
+      const rec={...f,id:editId||uid(),date,calories:manual?pos(f.calories):est,manual};
+      const i=s.cardio.findIndex(c=>c.id===editId); if(i>=0) s.cardio[i]=rec; else s.cardio.push(rec);
+    });
+    setF(blank); setEdit(null);
+  };
+  const list=S.cardio.filter(c=>c.date===date);
+  return (<>
+    <Card title={editId?'Edit cardio':'Log cardio'} icon="HeartPulse">
+      <Select label="Modality" value={f.modality} onChange={v=>set('modality',v)} options={Object.keys(MODALITIES)} className="mb-2"/>
+      <div className="grid grid-cols-2 gap-2">
+        <NumField label="Minutes" value={f.minutes} onChange={v=>set('minutes',v)}/>
+        <NumField label="Distance (mi)" value={f.distance} onChange={v=>set('distance',v)} placeholder="Optional"/>
+        <NumField label="Avg heart rate" value={f.hr} onChange={v=>set('hr',v)} placeholder="Optional"/>
+        <NumField label="Calories" value={f.calories} onChange={v=>set('calories',v)} placeholder={est?`Auto ${est}`:'Auto'}/>
+      </div>
+      <div className="flex gap-2 mt-3">
+        {editId&&<button className="btn" onClick={()=>{setF(blank);setEdit(null);}}>Cancel</button>}
+        <button className="btn btn-p flex-1" disabled={!pos(f.minutes)} onClick={save}>{editId?'Save':'Log session'} {pos(f.minutes)?`· ${f.calories===''?est:pos(f.calories)} kcal`:''}</button>
+      </div>
+    </Card>
+    <Card title={`Cardio · ${nice(date)}`}>
+      {!list.length&&<Empty>No cardio logged this day.</Empty>}
+      {list.map(c=>(
+        <div key={c.id} className="flex items-center justify-between border-b border-zinc-900 py-1">
+          <div className="min-w-0"><div className="font-bold truncate">{c.modality}</div><div className="text-xs text-zinc-400">{c.minutes} min{c.distance?` · ${c.distance} mi`:''}{c.hr?` · ${c.hr} bpm`:''} · {c.calories} kcal</div></div>
+          <div className="flex"><IconBtn icon="Pencil" label="Edit" onClick={()=>{setEdit(c.id);setF({modality:c.modality,minutes:c.minutes??'',distance:c.distance??'',hr:c.hr??'',calories:c.manual?c.calories:''});window.scrollTo(0,0);}}/>
+          <IconBtn icon="Trash2" label="Delete" className="!text-red-400" onClick={()=>confirm('Delete this session?')&&update(s=>{s.cardio=s.cardio.filter(x=>x.id!==c.id);})}/></div>
+        </div>
+      ))}
+    </Card>
+  </>);
+}
+
+function Progression({S,sel,setSel}){
+  const lifted=[...new Map(S.workouts.flatMap(w=>w.exercises).map(e=>[e.exId,e.name])).entries()];
+  const options=[...lifted.map(([id,n])=>['lift:'+id,n]),...Object.keys(MODALITIES).filter(m=>S.cardio.some(c=>c.modality===m)).map(m=>['cardio:'+m,'Cardio: '+m]),...(S.cardio.length?[['cardio:*','Cardio: all']]:[])];
+  const [metric,setMetric]=useState('best1'),[cm,setCm]=useState('minutes');
+  const cur=options.some(o=>o[0]===sel)?sel:(options[0]&&options[0][0]);
+  if(!cur) return <Card title="Progression" icon="TrendingUp"><Empty>Finish a workout or log cardio to see progress charts.</Empty></Card>;
+  const isLift=cur.startsWith('lift:'), key=cur.slice(cur.indexOf(':')+1);
+  let labels,data,label;
+  if(isLift){
+    const by={};
+    exHistory(S.workouts,key).forEach(h=>{const o=by[h.date]||(by[h.date]={maxW:0,best1:0,vol:0}); o.maxW=Math.max(o.maxW,h.maxW);o.best1=Math.max(o.best1,h.best1);o.vol+=h.vol;});
+    labels=Object.keys(by).sort(); data=labels.map(d=>round(by[d][metric],1));
+    label={maxW:'Max weight (lb)',best1:'Est. 1RM (lb, Epley)',vol:'Total volume (lb)'}[metric];
+  }else{
+    const by={};
+    S.cardio.filter(c=>key==='*'||c.modality===key).forEach(c=>{by[c.date]=(by[c.date]||0)+pos(c[cm]);});
+    labels=Object.keys(by).sort(); data=labels.map(d=>round(by[d],2)); label={minutes:'Minutes',distance:'Distance (mi)',calories:'Calories'}[cm];
+  }
+  return (
+    <Card title="Progression" icon="TrendingUp">
+      <Select value={cur} onChange={setSel} options={options} className="mb-2"/>
+      {isLift?<Seg value={metric} onChange={setMetric} options={[['maxW','Max wt'],['best1','e1RM'],['vol','Volume']]} className="mb-2"/>
+             :<Seg value={cm} onChange={setCm} options={[['minutes','Minutes'],['distance','Distance'],['calories','Calories']]} className="mb-2"/>}
+      <ChartBox data={{labels:labels.map(short),datasets:[line(label,data,'#f4f4f5')]}}/>
+    </Card>
+  );
+}
+
+function Train({S,update,date,intent,clearIntent,goSettings}){
+  const [mode,setMode]=useState(intent&&intent.startsWith('coach')?'coach':'strength'),[sel,setSel]=useState(''),[menu,setMenu]=useState(''),[draft,setDraft]=useState(intent==='coach-body'?'Use my latest body analysis, ranks and history to build a routine that fits my goals.':''),[editR,setEditR]=useState(null),[editW,setEditW]=useState(null),[summary,setSummary]=useState(null),[limit,setLimit]=useState(8);
+  const start=r=>{
+    unlockAudio();
+    update(s=>{
+      s.active={id:uid(),date,name:r?r.name:'Quick Workout',startedAt:Date.now(),prs:[],exercises:(r?r.exercises:[]).map(x=>{const e=exInfo(s,x.exId);return {key:uid(),exId:x.exId,name:e.name,muscle:e.muscle,target:x.reps,rest:x.rest,note:x.note,sets:Array.from({length:Math.min(20,Math.max(1,pos(x.sets)||3))},()=>({id:uid(),w:'',r:'',rpe:'',done:false}))};})};
+    });
+    window.scrollTo(0,0);
+  };
+  const history=chrono(S.workouts).reverse();
+  useEffect(()=>{ if(intent) clearIntent(); },[intent]);
+  return (<>
+    <Seg value={mode} onChange={setMode} options={[['strength','Strength'],['cardio','Cardio'],['progress','Ranks'],['coach','AI Coach']]} className="mb-3"/>
+    {mode==='coach'?<Coach S={S} update={update} date={date} draft={draft} setDraft={setDraft} goSettings={goSettings} onStart={r=>{start(r);setMode('strength');}}/>:
+     mode==='progress'?<><Ranks S={S} update={update} onSelect={id=>{setSel('lift:'+id); setTimeout(()=>{const el=document.getElementById('chart'); el&&el.scrollIntoView({block:'center'});},30);}}/><div id="chart"><Progression S={S} sel={sel} setSel={setSel}/></div></>:
+     mode==='cardio'?<CardioForm key={date} S={S} update={update} date={date}/>:
+     S.active?<ActiveWorkout S={S} update={update} onFinished={setSummary}/>:(<>
+      <Card title="Routines" icon="ClipboardList" right={<button className="btn" onClick={()=>setEditR({id:uid(),name:'New routine',exercises:[]})}><Icon name="Plus" size={16}/>New</button>}>
+        {!S.routines.length&&<Empty>No routines. Create one or start an empty workout.</Empty>}
+        {S.routines.map(r=>(
+          <div key={r.id} className="border-b border-zinc-900 py-2">
+            <div className="flex items-center gap-1">
+              <div className="flex-1 min-w-0"><div className="font-semibold truncate">{r.name}</div><div className="text-xs text-zinc-500 truncate">{r.exercises.map(x=>exInfo(S,x.exId).name).join(', ')||'No exercises yet'}</div></div>
+              <IconBtn icon="Ellipsis" label={'Options for '+r.name} onClick={()=>setMenu(menu===r.id?'':r.id)}/>
+              <button className="btn btn-p" aria-label={'Start '+r.name} onClick={()=>start(r)}>Start</button>
+            </div>
+            {menu===r.id&&<div className="grid grid-cols-3 gap-2 mt-2">
+              <button className="btn" onClick={()=>setEditR(r)}>Edit</button>
+              <button className="btn" onClick={()=>{update(s=>{s.routines.push({...clone(r),id:uid(),name:r.name+' (copy)'});});setMenu('');}}>Duplicate</button>
+              <button className="btn btn-d" onClick={()=>confirm(`Delete routine “${r.name}”?`)&&update(s=>{s.routines=s.routines.filter(x=>x.id!==r.id);})}>Delete</button>
+            </div>}
+          </div>
+        ))}
+        <button className="btn w-full mt-3" onClick={()=>start(null)}>Start empty workout</button>
+      </Card>
+      <Card title="Workout history" icon="History">
+        {!history.length&&<Empty>Finished workouts appear here.</Empty>}
+        {history.slice(0,limit).map(w=>(
+          <button key={w.id} className="w-full text-left border-b border-zinc-900 py-2" onClick={()=>setEditW(w)}>
+            <div className="flex justify-between"><b>{w.name}</b><span className="text-xs text-zinc-400">{nice(w.date)}</span></div>
+            <div className="text-xs text-zinc-400">{w.durationMin} min · {w.exercises.reduce((n,e)=>n+doneSets(e).length,0)} sets · {fmt(w.exercises.reduce((n,e)=>n+exStats(e).vol,0))} lb · {w.calories} kcal{w.prs.length?` · 🏆 ${w.prs.length} PR`:''}</div>
+          </button>
+        ))}
+        {history.length>limit&&<button className="btn w-full mt-2" onClick={()=>setLimit(limit+20)}>Show more</button>}
+      </Card>
+    </>)}
+    {editR&&<RoutineEditor S={S} update={update} routine={editR} onClose={()=>setEditR(null)}/>}
+    {editW&&<WorkoutEditor S={S} update={update} workout={editW} onClose={()=>setEditW(null)}/>}
+    {summary&&<Modal title="Workout saved" onClose={()=>setSummary(null)} footer={<><button className="btn flex-1" onClick={()=>{setSummary(null);setMode('progress');}}>View ranks</button><button className="btn btn-p flex-1" onClick={()=>setSummary(null)}>Done</button></>}>
+      <div className="grid grid-cols-3 gap-2 mb-3"><Stat label="Minutes" value={summary.durationMin}/><Stat label="Kcal est." value={summary.calories}/><Stat label="Volume" value={fmt(summary.exercises.reduce((n,e)=>n+exStats(e).vol,0))}/></div>
+      {summary.rankUps?.length>0&&<Card title="Rank up">{summary.rankUps.map(r=><div key={r.name} className="flex items-center gap-3 py-1"><Emblem tier={r.tier} size={40}/><div><div className="font-semibold">{TIERS[r.tier][0]}</div><div className="text-xs text-zinc-400">{r.name}</div></div></div>)}</Card>}
+      <Card title="Personal records" icon="Trophy">{summary.prs.length?summary.prs.map((p,i)=><p key={i} className="text-zinc-200 font-bold py-1">🏆 {p}</p>):<Empty>No new records this time. A first session sets your baseline.</Empty>}</Card>
+    </Modal>}
+  </>);
+}
+/* ================= AI COACH ================= */
+const heightFields = (profile,set) => {
+  const h=pos(profile.heightIn);
+  return <><NumField label="Height (ft)" value={h?Math.floor(h/12):''} onChange={v=>set('heightIn',pos(v)*12+(h%12)||'')}/>
+    <NumField label="Height (in)" value={h?round(h%12,1):''} onChange={v=>set('heightIn',Math.floor(h/12)*12+pos(v)||'')}/></>;
+};
+function ProfileCard({S,update}){
+  const p=S.profile, [open,setOpen]=useState(!p.goals);
+  const set=(k,v)=>update(s=>{s.profile[k]=v;});
+  const area=(k,label,ph)=><label className="block mb-2"><span className="lbl">{label}</span><textarea className="inp" value={p[k]} placeholder={ph} onChange={e=>set(k,e.target.value)}/></label>;
+  return (
+    <Card title="My goals & conditions" right={<button className="btn" onClick={()=>setOpen(!open)}>{open?'Done':'Edit'}</button>}>
+      {!open&&<p className="text-sm text-zinc-400 line-clamp-2">{p.goals||'No goals set yet.'}{p.conditions?` · Conditions: ${p.conditions}`:''}</p>}
+      {open&&<>
+        {area('goals','Goals','Build chest and back, lose some fat, run a 5K')}
+        {area('conditions','Injuries, conditions, limits','Sore left shoulder, no overhead pressing')}
+        <div className="grid grid-cols-2 gap-2">
+          <Select label="Experience" value={p.experience} onChange={v=>set('experience',v)} options={['Beginner','Intermediate','Advanced']}/>
+          <Select label="Equipment" value={p.equipment} onChange={v=>set('equipment',v)} options={['Full gym','Dumbbells only','Home basics','Bodyweight only']}/>
+          <NumField label="Days per week" value={p.days} onChange={v=>set('days',v)}/>
+          <NumField label="Minutes per session" value={p.minutes} onChange={v=>set('minutes',v)}/>
+          <NumField label="Age" value={p.age} onChange={v=>set('age',v)}/>
+          <Select label="Sex" value={p.sex} onChange={v=>set('sex',v)} options={[['','Not set'],['male','Male'],['female','Female']]}/>
+          {heightFields(p,set)}
+        </div>
+      </>}
+    </Card>
+  );
+}
+function coachContext(S){
+  const p=S.profile, w=S.weights, last=w[w.length-1];
+  const scan=p.shareScan?S.bodyScans[S.bodyScans.length-1]:null;
+  const lifts=[...new Map(S.workouts.flatMap(x=>x.exercises).map(e=>[e.exId,e])).values()].map(e=>{
+    const r=liftRank(S,e.exId,e.name,e.muscle); return r?`${e.name}: ${r.tier<0?'Unranked':TIERS[r.tier][0]} (${fmt(r.value)} ${r.unit})`:null; }).filter(Boolean);
+  const sleeps=lastN(today(),7).map(d=>sleepHours(getDay(S,d).sleep)).filter(x=>x!=null);
+  return JSON.stringify({
+    today:today(),
+    profile:{goals:p.goals,conditions_and_injuries:p.conditions,experience:p.experience,equipment:p.equipment,days_per_week:p.days,minutes_per_session:p.minutes,age:p.age,sex:p.sex,height_in:p.heightIn},
+    bodyweight_lb:last?last.weight:null, weekly_change_lb:weeklyRate(w),
+    latest_body_analysis:scan?{date:scan.date,bmi:scan.bmi,bmi_range:scan.bmiRange,body_fat_range:scan.bfRange,summary:scan.summary,strengths:scan.strengths,focus_areas:scan.focus}:null,
+    nutrition_targets:{calories:S.settings.targets.calories,protein_g:S.settings.targets.protein}, avg_sleep_hrs_7d:sleeps.length?round(avg(sleeps),1):null,
+    ranks:lifts,
+    recent_workouts:chrono(S.workouts).slice(-8).map(x=>({date:x.date,name:x.name,exercises:x.exercises.map(e=>`${e.name} ${doneSets(e).map(s=>`${s.w||'BW'}x${s.r}${s.rpe!==''&&s.rpe!=null?'@'+s.rpe:''}`).join(', ')}`)})),
+    recent_cardio:chrono(S.cardio).slice(-6).map(c=>`${c.date} ${c.modality} ${c.minutes}min`),
+    current_routines:S.routines.map(r=>({name:r.name,exercises:r.exercises.map(x=>`${exInfo(S,x.exId).name} ${x.sets}x${x.reps}`)})),
+    exercise_library:allExercises(S).map(e=>e.name)
+  });
+}
+const COACH_RULES = `You are a concise, practical strength and conditioning coach inside a training log app. Use the athlete data below.
+- Respect every stated injury, condition and limit. Choose safe substitutes and say what you changed. You are not a doctor: for chest pain, fainting, heart disease, pregnancy, recent surgery or sharp or worsening pain, tell them to get medical clearance before training hard.
+- Never recommend crash diets, very low calorie intake, dehydration or drugs. If there are signs of disordered eating, give no body or calorie numbers and gently suggest professional support. If the athlete is under 18, no weight-loss or physique targets.
+- When asked for a workout or program, put it in "routines" using exercise_library names where possible, with sets, rep range, rest seconds and a short form or substitution note. Otherwise return an empty routines array.
+- Ask at most one question when something essential is missing. Keep "reply" short, plain text, no markdown.`;
+const COACH_SCHEMA = {type:'OBJECT',properties:{reply:{type:'STRING'},routines:{type:'ARRAY',items:{type:'OBJECT',properties:{name:{type:'STRING'},exercises:{type:'ARRAY',items:{type:'OBJECT',properties:{name:{type:'STRING'},muscle:{type:'STRING'},sets:{type:'NUMBER'},reps:{type:'STRING'},rest:{type:'NUMBER'},note:{type:'STRING'}},required:['name','muscle','sets','reps']}}},required:['name','exercises']}}},required:['reply','routines']};
+let coachBusy=false;
+
+function addRoutine(s,r){
+  const exercises=r.exercises.slice(0,20).map(x=>{
+    const name=String(x.name||'Exercise').trim();
+    let ex=allExercises(s).find(e=>slug(e.name)===slug(name));
+    if(!ex){ ex={id:'c-'+uid(),name,muscle:EX_RAW[x.muscle]?x.muscle:'Other'}; s.customExercises.unshift(ex); }
+    return {exId:ex.id,sets:Math.min(10,Math.max(1,Math.round(pos(x.sets))||3)),reps:String(x.reps||'8-12'),rest:pos(x.rest)||'',note:String(x.note||'')};
+  });
+  const routine={id:uid(),name:String(r.name||'Coach routine'),exercises};
+  s.routines.push(routine);
+  return routine;
+}
+
+function Coach({S,update,draft,setDraft,onStart,goSettings}){
+  const [busy,setBusy]=useState(coachBusy),[error,setError]=useState(''),[listening,setListening]=useState(false);
+  const rec=useRef(null), endRef=useRef(null);
+  const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const chat=S.chat;
+  useEffect(()=>()=>{ try{rec.current&&rec.current.abort(); window.speechSynthesis&&speechSynthesis.cancel();}catch(e){} },[]);
+  useEffect(()=>{ if(chat.length) endRef.current&&endRef.current.scrollIntoView({block:'nearest'}); },[chat.length,busy]);
+
+  const ask=async history=>{
+    coachBusy=true; setBusy(true); setError('');
+    try{
+      let turns=history.slice(-12); while(turns.length&&turns[0].role!=='user') turns=turns.slice(1);
+      const out=await geminiCall(S.settings,{system:COACH_RULES+'\n\nATHLETE DATA:\n'+coachContext(S),schema:COACH_SCHEMA,
+        contents:turns.map(m=>({role:m.role==='ai'?'model':'user',parts:[{text:m.role==='ai'?JSON.stringify({reply:m.text,routines:m.routines||[]}):m.text}]}))});
+      const routines=arr(out.routines).map(r=>({name:String(r.name||'Routine'),exercises:arr(r.exercises)})).filter(r=>r.exercises.length);
+      const text=String(out.reply||(routines.length?'Here is your plan.':'I have no answer for that. Try rephrasing.'));
+      update(s=>{ if(!s.chat.some(m=>m.id===history[history.length-1].id)) return; s.chat.push({id:uid(),role:'ai',text,routines,added:[]}); s.chat=s.chat.slice(-40); });
+      if(S.profile.speak&&window.speechSynthesis){ speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(text)); }
+    }catch(e){ setError(e.message||'The coach could not answer.'); }
+    finally{ coachBusy=false; setBusy(false); }
+  };
+  const send=text=>{
+    const t=(text??draft).trim(); if(!t||coachBusy) return;
+    if(!S.settings.apiKey){ setError('Add your Gemini API key first.'); return; }
+    try{ if(S.profile.speak&&window.speechSynthesis) speechSynthesis.speak(new SpeechSynthesisUtterance('')); }catch(e){}   // unlock audio on iOS
+    const msg={id:uid(),role:'user',text:t};
+    update(s=>{s.chat.push(msg);}); setDraft(''); ask([...chat,msg]);
+  };
+  const talk=()=>{
+    if(listening){ try{rec.current.stop();}catch(e){} return; }
+    try{
+      const r=new Speech(), base=draft?draft+' ':'';
+      r.lang=navigator.language||'en-US'; r.interimResults=true;
+      r.onresult=e=>setDraft(base+Array.from(e.results).map(x=>x[0].transcript).join(''));
+      r.onerror=()=>setError('Voice input is unavailable here. Use the microphone key on your keyboard.');
+      r.onend=()=>setListening(false);
+      rec.current=r; r.start(); setListening(true); setError('');
+    }catch(e){ setListening(false); setError('Voice input is unavailable here. Use the microphone key on your keyboard.'); }
+  };
+  const save=(m,i,startNow)=>{
+    if(startNow&&S.active){ setError('Finish or discard your current workout first.'); return; }
+    let made;
+    if(startNow){ const tmp=clone(S); made=addRoutine(tmp,m.routines[i]); update(s=>{s.customExercises=tmp.customExercises;}); onStart(made); return; }
+    update(s=>{ const msg=s.chat.find(x=>x.id===m.id); if(!msg||msg.added.includes(i)) return; addRoutine(s,m.routines[i]); msg.added.push(i); });
+  };
+  const waiting=!busy&&chat.length&&chat[chat.length-1].role==='user';
+  return (<>
+    <ProfileCard S={S} update={update}/>
+    {!S.settings.apiKey&&<Card><p className="text-sm text-zinc-300 mb-2">The coach needs your Gemini API key.</p><button className="btn btn-p w-full" onClick={goSettings}>Add key in Settings</button></Card>}
+    <Card title="Coach" right={chat.length>0&&<button className="btn btn-d" onClick={()=>confirm('Clear this chat?')&&update(s=>{s.chat=[];})}>Clear</button>}>
+      {!chat.length&&<Empty>Tell me what you want to train. I can see your goals, ranks, history and body analysis.</Empty>}
+      {chat.map(m=>(
+        <div key={m.id} className={'mb-3 '+(m.role==='user'?'flex justify-end':'')}>
+          <div className={m.role==='user'?'bg-zinc-800 rounded-2xl px-3 py-2 max-w-[85%] text-sm whitespace-pre-wrap break-words':'text-sm text-zinc-200 whitespace-pre-wrap break-words'}>{m.text}</div>
+          {m.role==='ai'&&(m.routines||[]).map((r,i)=>(
+            <div key={i} className="bg-zinc-900 rounded-2xl p-3 mt-2">
+              <div className="font-semibold mb-1">{r.name}</div>
+              {r.exercises.map((x,j)=><div key={j} className="text-xs text-zinc-400 py-0.5"><span className="text-zinc-100">{x.name}</span> · {x.sets} × {x.reps}{x.note?<div className="text-zinc-500">{x.note}</div>:null}</div>)}
+              <div className="grid grid-cols-2 gap-2 mt-2"><button className="btn" disabled={m.added.includes(i)} onClick={()=>save(m,i,false)}>{m.added.includes(i)?'Saved':'Save routine'}</button><button className="btn btn-p" onClick={()=>save(m,i,true)}>Start now</button></div>
+            </div>
+          ))}
+        </div>
+      ))}
+      {busy&&<p className="text-sm text-zinc-400">Thinking…</p>}
+      {error&&<p className="text-sm text-red-400 mb-2">{error}</p>}
+      {waiting?<button className="btn w-full mb-2" onClick={()=>ask(chat)}>Retry last message</button>:null}
+      <div ref={endRef}/>
+      <div className="flex gap-2 overflow-x-auto pb-2">{['Build my weekly plan','Quick 30-minute workout today','Target my weakest rank','Work around my injury'].map(q=><button key={q} className="btn shrink-0 !text-xs" disabled={busy} onClick={()=>send(q)}>{q}</button>)}</div>
+      <textarea className="inp mb-2" aria-label="Message the coach" placeholder="Message your coach" value={draft} onChange={e=>setDraft(e.target.value)}/>
+      <div className="flex gap-2">
+        {Speech&&<button className={'btn '+(listening?'btn-p':'')} aria-label={listening?'Stop listening':'Speak'} onClick={talk}><Icon name="Mic" size={18}/>{listening?'Listening':'Speak'}</button>}
+        <button className="btn btn-p flex-1" disabled={busy||!draft.trim()} onClick={()=>send()}>Send</button>
+      </div>
+      <label className="flex items-center gap-3 min-h-[44px] mt-1 text-sm text-zinc-400"><input type="checkbox" className="w-5 h-5 accent-white" checked={!!S.profile.speak} onChange={e=>update(s=>{s.profile.speak=e.target.checked;})}/>Read replies aloud</label>
+      <p className="text-[11px] text-zinc-500">Messages, goals, conditions and training data go to Google’s Gemini API. On a free key Google may use them and human reviewers may read them. AI advice is not medical advice.</p>
+    </Card>
+  </>);
+}
+/* ================= TAB 3: FUEL ================= */
+function NutrientInputs({values,onChange,open:initial=false}){
+  const [open,setOpen]=useState(initial);
+  const field=n=><NumField key={n.key} label={`${n.label} (${n.unit})`} value={values[n.key]===undefined?'':typeof values[n.key]==='number'?round(values[n.key],6):values[n.key]} onChange={v=>onChange(n.key,v)} placeholder="0"/>;
+  return (<>
+    <div className="grid grid-cols-2 gap-2">{MACROS.map(field)}</div>
+    <button type="button" className="btn w-full my-2" onClick={()=>setOpen(!open)}><Icon name={open?'ChevronUp':'ChevronDown'} size={16}/>{open?'Hide':'Show'} micronutrients</button>
+    {open&&MICRO_GROUPS.map(g=><div key={g} className="mb-3"><div className="text-xs font-bold text-zinc-200 mb-1">{g}</div><div className="grid grid-cols-2 gap-2">{MICROS.filter(n=>n.group===g).map(field)}</div></div>)}
+  </>);
+}
+const macroLine = n => `${Math.round(n.calories||0)} kcal · P ${Math.round(n.protein||0)} · C ${Math.round(n.carbs||0)} · F ${Math.round(n.fat||0)}`;
+const logFood = (update,date,slot,items) => update(s=>{ const d=ensureDay(s,date); items.forEach(i=>d.food.push({id:uid(),slot,name:i.name,brand:i.brand||'',amount:i.amount,unit:i.unit,per:cleanN(i.per)})); });
+const defaultSlot = () => { const h=new Date().getHours(); return h<11?'Breakfast':h<15?'Lunch':h<21?'Dinner':'Snacks'; };
+
+// Create (isNew) or edit any food entry. Nutrient fields show totals for the chosen amount.
+function FoodForm({title,initial,isNew,onSave,onClose,extra}){
+  const [f,setF]=useState(()=>({name:initial.name||'',brand:initial.brand||'',amount:initial.amount??1,unit:initial.unit||'serving',per:{...(initial.per||{})},slot:initial.slot||defaultSlot()}));
+  const [keep,setKeep]=useState(false);
+  const amt=pos(f.amount);
+  const [totals,setTotals]=useState(()=>scaleN(initial.per||{},initial.amount??1));
+  const changeAmount=v=>{ setF(p=>({...p,amount:v})); if(pos(v)) setTotals(scaleN(f.per,pos(v))); };
+  const changeTotal=(k,v)=>{ setTotals(t=>({...t,[k]:v})); setF(p=>({...p,per:{...p.per,[k]:pos(v)/(amt||1)}})); };
+  const save=()=>onSave({...f,name:f.name.trim()||'Quick entry',amount:amt},keep);
+  return (
+    <Modal title={title} onClose={onClose} footer={<><button className="btn flex-1" onClick={onClose}>Cancel</button><button className="btn btn-p flex-1" disabled={!amt} onClick={save}>{isNew?'Log food':'Save'}</button></>}>
+      {extra}
+      <div className="grid grid-cols-2 gap-2 mb-2">
+        <Field label="Food name" value={f.name} onChange={v=>setF(p=>({...p,name:v}))} className="col-span-2"/>
+        <Field label="Brand" value={f.brand} onChange={v=>setF(p=>({...p,brand:v}))}/>
+        <Select label="Meal" value={f.slot} onChange={v=>setF(p=>({...p,slot:v}))} options={SLOTS}/>
+        <NumField label={f.unit==='g'?'Grams eaten':'Servings'} value={f.amount} onChange={changeAmount}/>
+        {f.unit!=='g'&&<Field label="Serving label" value={f.unit} onChange={v=>setF(p=>({...p,unit:v}))}/>}
+      </div>
+      <p className="text-xs text-zinc-400 mb-2">Values below are totals for the amount above.</p>
+      <NutrientInputs values={totals} onChange={changeTotal}/>
+      <label className="flex items-center gap-3 min-h-[44px]"><input type="checkbox" className="w-6 h-6 accent-white" checked={keep} onChange={e=>setKeep(e.target.checked)}/>Save to My Foods</label>
+    </Modal>
+  );
+}
+const keepFood = (update,f) => update(s=>{ s.foods.unshift({id:uid(),name:f.name,brand:f.brand,unit:f.unit,amount:f.amount,per:cleanN(f.per)}); });
+
+function BarcodeModal({update,date,onClose}){
+  const [code,setCode]=useState(''),[status,setStatus]=useState('Starting camera…'),[error,setError]=useState(''),[busy,setBusy]=useState(false),[product,setProduct]=useState(null);
+  const scanner=useRef(null), alive=useRef(true), looking=useRef(false);
+  const stop=async()=>{ const q=scanner.current; scanner.current=null; if(!q) return; try{ await q.ready; await q.h.stop(); }catch(e){} try{ q.h.clear(); }catch(e){} };
+  const lookup=async c=>{
+    if(looking.current) return; looking.current=true;
+    setBusy(true); setError(''); setStatus('');
+    try{ await stop(); const p=await fetchBarcode(c); if(alive.current) setProduct(p); }
+    catch(e){ if(alive.current) setError(e.message); }
+    finally{ looking.current=false; if(alive.current) setBusy(false); }
+  };
+  const startCamera=()=>{
+    setError('');
+    if(!window.Html5Qrcode){ setStatus('Scanner library did not load. Type the barcode below.'); return; }
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ setStatus('Live camera needs HTTPS. Type the barcode or scan from a photo.'); return; }
+    try{
+      const F=window.Html5QrcodeSupportedFormats;
+      const h=new window.Html5Qrcode('reader',F?{formatsToSupport:[F.EAN_13,F.EAN_8,F.UPC_A,F.UPC_E],verbose:false}:undefined);
+      setStatus('Starting camera…');
+      const ready=h.start({facingMode:'environment'},{fps:10,qrbox:(w,ht)=>({width:Math.floor(w*.85),height:Math.floor(Math.min(ht*.5,180))})},text=>{setCode(text);lookup(text);},()=>{});
+      scanner.current={h,ready};
+      ready.then(()=>alive.current&&setStatus('Point at a UPC or EAN barcode.')).catch(()=>{ scanner.current=null; if(alive.current) setStatus('Camera unavailable or permission denied. Type the barcode or scan from a photo.'); });
+    }catch(e){ setStatus('Camera could not start. Type the barcode below.'); }
+  };
+  useEffect(()=>{ alive.current=true; startCamera(); return ()=>{alive.current=false; stop();}; },[]);
+  const fromPhoto=async e=>{
+    const file=e.target.files&&e.target.files[0]; e.target.value='';
+    if(!file) return;
+    if(!window.Html5Qrcode){ setError('Scanner library did not load.'); return; }
+    await stop(); setError('');
+    try{ const h=new window.Html5Qrcode('filereader'); const text=await h.scanFile(file,false); setCode(text); lookup(text); }
+    catch(err){ setError('No barcode found in that photo. Type the number instead.'); }
+  };
+  if(product) return <FoodForm title="Barcode result" isNew onClose={onClose}
+    initial={{name:product.name,brand:product.brand,unit:'g',amount:product.grams,per:scaleN(product.per100,0.01)}}
+    extra={<p className="text-sm mb-3 text-zinc-300">Adjust grams to your portion. Source: Open Food Facts (community data, so check against the package).{product.missing&&<b className="text-amber-400"> No calorie data for this product: fill it in below.</b>}</p>}
+    onSave={(f,keep)=>{logFood(update,date,f.slot,[f]); if(keep) keepFood(update,f); onClose();}}/>;
+  return (
+    <Modal title="Scan barcode" onClose={onClose}>
+      <div id="reader" className="w-full mb-2 overflow-hidden rounded-xl"/>
+      <div id="filereader" aria-hidden="true" style={{position:'fixed',left:-9999,width:300,height:300}}/>
+      {status&&<p className="text-sm text-zinc-300 mb-3">{status}</p>}
+      {busy&&<p className="text-zinc-200 font-bold mb-3">Looking up product…</p>}
+      {error&&<p className="text-red-400 font-semibold mb-3">{error}</p>}
+      <div className="flex gap-2 mb-3"><input className="inp" inputMode="numeric" placeholder="Type barcode number" value={code} onChange={e=>setCode(e.target.value)}/><button className="btn btn-p" disabled={busy||!code} onClick={()=>lookup(code)}>Look up</button></div>
+      <div className="grid grid-cols-2 gap-2">
+        <label className="btn cursor-pointer"><Icon name="Image" size={16}/>From photo<input type="file" accept="image/*" capture="environment" className="hidden" onChange={fromPhoto}/></label>
+        <button className="btn" onClick={async()=>{await stop();startCamera();}}>Restart camera</button>
+      </div>
+    </Modal>
+  );
+}
+
+function PhotoInput({onFile,label,capture}){
+  return <label className={'btn cursor-pointer '+(capture?'btn-p':'')}><Icon name={capture?'Camera':'Image'} size={18}/>{label}
+    <input type="file" accept="image/*" {...(capture?{capture:'environment'}:{})} className="hidden" onChange={e=>{const f=e.target.files&&e.target.files[0]; e.target.value=''; if(f) onFile(f);}}/></label>;
+}
+function useScan(settings,mode){
+  const [busy,setBusy]=useState(false),[error,setError]=useState('');
+  const run=async file=>{
+    setBusy(true); setError('');
+    try{ return await geminiScan(await shrinkImage(file),mode,settings); }
+    catch(e){ setError(e.message||'Scan failed.'); return null; }
+    finally{ setBusy(false); }
+  };
+  return {busy,error,run};
+}
+
+function PhotoModal({S,update,date,onClose,onManual}){
+  const {busy,error,run}=useScan(S.settings,'meal');
+  const [items,setItems]=useState(null),[slot,setSlot]=useState(defaultSlot()),[open,setOpen]=useState(-1);
+  const scan=async f=>{ const r=await run(f); if(r) setItems(r.map(i=>({...i,id:uid()}))); };
+  const change=(i,fn)=>setItems(list=>list.map((x,j)=>j===i?fn({...x,n:{...x.n}}):x));
+  const setGrams=(i,v)=>change(i,x=>{ if(pos(v)&&x.grams){ x.n=scaleN(x.n,pos(v)/x.grams); x.grams=pos(v); } else if(pos(v)) x.grams=pos(v); return x; });
+  const log=()=>{ logFood(update,date,slot,items.map(i=>({name:i.name,brand:i.brand,amount:1,unit:i.grams?`${Math.round(i.grams)} g portion`:(i.serving||'serving'),per:i.n}))); onClose(); };
+  const total=(items||[]).reduce((a,i)=>addN(a,i.n),{});
+  return (
+    <Modal title="AI photo scanner" onClose={onClose} footer={items&&items.length?<><button className="btn" onClick={()=>setItems(null)}>Retake</button><button className="btn btn-p flex-1" onClick={log}>Log {items.length} item(s)</button></>:null}>
+      {!S.settings.apiKey&&<p className="text-amber-400 text-sm mb-3">No Gemini API key saved. Add one in Stats → Settings, or enter food manually.</p>}
+      {(!items||!items.length)&&<>
+        <p className="text-sm text-zinc-300 mb-3">Photograph a plate or a nutrition label. The photo is sent to Google’s Gemini API using your key and is not stored in this app.</p>
+        <div className="grid grid-cols-2 gap-2 mb-3"><PhotoInput capture label="Take photo" onFile={scan}/><PhotoInput label="Upload" onFile={scan}/></div>
+        {busy&&<p className="text-zinc-200 font-bold">Analyzing…</p>}
+        {error&&<p className="text-red-400 font-semibold mb-2">{error}</p>}
+        <button className="btn w-full" onClick={onManual}>Enter manually instead</button>
+      </>}
+      {items&&items.length>0&&<>
+        <p className="text-sm text-amber-400 mb-2">These are estimates. Check portions before logging.</p>
+        <Select label="Meal" value={slot} onChange={setSlot} options={SLOTS} className="mb-2"/>
+        <p className="font-bold mb-2">{macroLine(total)}</p>
+        {items.map((it,i)=>(
+          <div key={it.id} className="card">
+            <div className="flex gap-2 mb-2"><input className="inp" aria-label="Food name" value={it.name} onChange={e=>change(i,x=>{x.name=e.target.value;return x;})}/><IconBtn icon="Trash2" label="Remove item" className="!text-red-400" onClick={()=>{setOpen(-1);setItems(items.filter((_,j)=>j!==i));}}/></div>
+            <div className="flex gap-2 items-end"><NumField label="Grams" value={round(it.grams,1)||''} onChange={v=>setGrams(i,v)} className="w-28"/><div className="text-xs text-zinc-300 flex-1">{macroLine(it.n)}</div><IconBtn icon="SlidersHorizontal" label="Edit nutrients" onClick={()=>setOpen(open===i?-1:i)}/></div>
+            {open===i&&<div className="mt-2"><NutrientInputs values={it.n} onChange={(k,v)=>change(i,x=>{x.n[k]=v;return x;})}/></div>}
+          </div>
+        ))}
+      </>}
+    </Modal>
+  );
+}
+
+function SearchModal({S,update,date,slot:initialSlot,onClose,onChoose}){
+  const [q,setQ]=useState(''),[slot,setSlot]=useState(initialSlot||defaultSlot()),[added,setAdded]=useState('');
+  const recent=useMemo(()=>{
+    const seen=new Map();
+    Object.keys(S.days).sort().reverse().forEach(d=>[...S.days[d].food].reverse().forEach(e=>{const k=(e.name+'|'+e.brand+'|'+e.unit).toLowerCase(); if(!seen.has(k)) seen.set(k,e);}));
+    return [...seen.values()];
+  },[S.days]);
+  const match=f=>(f.name+' '+(f.brand||'')).toLowerCase().includes(q.toLowerCase());
+  const quick=f=>{ logFood(update,date,slot,[{...f,amount:f.amount||1}]); setAdded(`Added ${f.name} to ${slot}`); };
+  const row=(f,saved)=>(
+    <div key={f.id} className="flex items-center border-b border-zinc-900">
+      <button className="flex-1 min-w-0 text-left py-2" onClick={()=>onChoose({...f,slot,amount:f.amount||1})}>
+        <div className="font-semibold truncate">{f.name} {f.items&&<span className="text-xs text-zinc-200">meal · {f.items.length} items</span>}</div>
+        <div className="text-xs text-zinc-400">{fmt(f.amount||1)} {f.unit} · {macroLine(scaleN(f.per,f.amount||1))}</div>
+      </button>
+      <IconBtn icon="Plus" label={'Quick add '+f.name} className="!text-white" onClick={()=>quick(f)}/>
+      {saved&&<IconBtn icon="Trash2" label="Delete saved food" className="!text-red-400" onClick={()=>confirm(`Delete saved “${f.name}”?`)&&update(s=>{s.foods=s.foods.filter(x=>x.id!==f.id);})}/>}
+    </div>
+  );
+  const mine=S.foods.filter(match), rec=recent.filter(match).slice(0,50);
+  return (
+    <Modal title="Search & saved meals" onClose={onClose}>
+      <div className="flex gap-2 mb-2"><input className="inp" placeholder="Search foods" value={q} onChange={e=>setQ(e.target.value)}/><Select value={slot} onChange={setSlot} options={SLOTS} className="w-36"/></div>
+      {added&&<p className="text-zinc-200 text-sm mb-2">{added}</p>}
+      <Card title="My foods & meals">{mine.length?mine.map(f=>row(f,true)):<Empty>Save a food, or use “Save as meal” on a meal slot.</Empty>}</Card>
+      <Card title="Recently logged">{rec.length?rec.map(f=>row(f,false)):<Empty>Nothing logged yet.</Empty>}</Card>
+    </Modal>
+  );
+}
+
+function SupplementForm({S,update,initial,onClose}){
+  const [f,setF]=useState(()=>clone(initial));
+  const {busy,error,run}=useScan(S.settings,'supplement');
+  const set=(k,v)=>setF(p=>({...p,[k]:v}));
+  const scan=async file=>{ const r=await run(file); if(!r) return; const i=r[0]; setF(p=>({...p,name:i.name||p.name,brand:i.brand||p.brand,serving:i.serving||p.serving,n:i.n})); };
+  const exists=S.supplements.some(x=>x.id===f.id);
+  const save=()=>{
+    const rec={...f,name:f.name.trim(),n:cleanN(f.n)};
+    update(s=>{
+      const i=s.supplements.findIndex(x=>x.id===f.id); if(i>=0) s.supplements[i]=rec; else s.supplements.push(rec);
+      const d=s.days[today()]; if(d&&d.supps[rec.id]) d.supps[rec.id]={name:rec.name,n:rec.n};   // past days keep what was actually taken
+    });
+    onClose();
+  };
+  return (
+    <Modal title={exists?'Edit supplement':'Add supplement'} onClose={onClose} footer={<>
+      {exists&&<button className="btn btn-d" onClick={()=>{if(confirm('Remove from your stack? Past logs are kept.')){update(s=>{s.supplements=s.supplements.filter(x=>x.id!==f.id);});onClose();}}}>Delete</button>}
+      <button className="btn btn-p flex-1" disabled={!f.name.trim()} onClick={save}>Save to stack</button></>}>
+      <div className="card"><span className="lbl">AI label scan: auto-fill from Supplement Facts</span>
+        <div className="grid grid-cols-2 gap-2"><PhotoInput capture label="Scan label" onFile={scan}/><PhotoInput label="Upload" onFile={scan}/></div>
+        {busy&&<p className="text-zinc-200 font-bold mt-2">Reading label…</p>}{error&&<p className="text-red-400 text-sm mt-2">{error}</p>}
+      </div>
+      <div className="grid grid-cols-2 gap-2 mb-3">
+        <Field label="Name" value={f.name} onChange={v=>set('name',v)} className="col-span-2"/>
+        <Field label="Brand" value={f.brand} onChange={v=>set('brand',v)}/>
+        <Field label="Serving size" value={f.serving} onChange={v=>set('serving',v)} placeholder="2 capsules"/>
+        <Select label="Timing" value={f.timing} onChange={v=>set('timing',v)} options={TIMINGS} className="col-span-2"/>
+      </div>
+      <p className="text-xs text-zinc-400 mb-2">Amounts per serving you take. Vitamin D: 1,000 IU = 25 mcg.</p>
+      <NutrientInputs values={f.n} onChange={(k,v)=>setF(p=>({...p,n:{...p.n,[k]:v}}))} open/>
+    </Modal>
+  );
+}
+
+function Supplements({S,update,date}){
+  const [edit,setEdit]=useState(null);
+  const taken=getDay(S,date).supps;
+  const take=(list,on)=>update(s=>{const d=ensureDay(s,date); list.forEach(x=>{ if(on){ if(!d.supps[x.id]) d.supps[x.id]={name:x.name,n:clone(x.n)}; } else delete d.supps[x.id]; });});
+  const orphans=Object.entries(taken).filter(([id])=>!S.supplements.some(x=>x.id===id));
+  return (
+    <section id="supps" style={{scrollMarginTop:130}}>
+    <Card title="My Supplement Stack" icon="Pill" right={<button className="btn" onClick={()=>setEdit({id:uid(),name:'',brand:'',serving:'',timing:'Morning',n:{}})}><Icon name="Plus" size={16}/>Add</button>}>
+      {!S.supplements.length&&<Empty>Add supplements once, then check them off daily.</Empty>}
+      {TIMINGS.map(t=>{
+        const list=S.supplements.filter(x=>x.timing===t); if(!list.length) return null;
+        const all=list.every(x=>taken[x.id]);
+        return (
+          <div key={t} className="mb-3">
+            <div className="flex justify-between items-center"><span className="text-xs font-bold uppercase text-zinc-200">{t}</span><button className="btn !text-sm" onClick={()=>take(list,!all)}>{all?'Uncheck all':'Take all'}</button></div>
+            {list.map(x=>(
+              <div key={x.id} className="flex items-center gap-2 border-b border-zinc-900 py-1.5">
+                <button aria-label={(taken[x.id]?'Uncheck ':'Take ')+x.name} className={'rounded-xl border flex items-center justify-center w-12 h-12 shrink-0 '+(taken[x.id]?'bg-white text-black border-white':'border-zinc-600 text-zinc-600')} onClick={()=>take([x],!taken[x.id])}><Icon name="Check"/></button>
+                <button className="flex-1 min-w-0 text-left" onClick={()=>setEdit(x)}><div className="font-bold truncate">{x.name}</div><div className="text-xs text-zinc-400 truncate">{[x.brand,x.serving,`${Object.keys(x.n).length} nutrients`].filter(Boolean).join(' · ')}</div></button>
+                <Icon name="ChevronRight" className="text-zinc-500"/>
+              </div>
+            ))}
+          </div>
+        );
+      })}
+      {orphans.map(([id,x])=><div key={id} className="flex justify-between items-center text-sm text-zinc-400"><span>{x.name} (removed from stack, taken)</span><IconBtn icon="X" label="Uncheck" onClick={()=>take([{id}],false)}/></div>)}
+    </Card>
+    {edit&&<SupplementForm S={S} update={update} initial={edit} onClose={()=>setEdit(null)}/>}
+    </section>
+  );
+}
+
+function nutrientStatus(n,value,suppValue,target){
+  const over=n.ul&&(n.suppOnly?suppValue:value)>n.ul;
+  if(over) return {color:'#f87171',tag:n.suppOnly?'Over supplement limit':'Over upper limit'};
+  if(n.key==='sodium') return {color:'#f4f4f5',tag:'Within limit'};
+  if(target>0&&value/target<0.7) return {color:'#fbbf24',tag:'Low'};
+  if(target>0&&value<target) return {color:'#38bdf8',tag:'Close'};
+  return {color:'#f4f4f5',tag:'Optimal'};
+}
+function MicroPanel({S,date}){
+  const [open,setOpen]=useState({});
+  const {total,supp}=dayNutrition(S,date), t=S.settings.targets;
+  return (
+    <Card title="Micronutrients (food + supplements)" icon="Atom">
+      {MICRO_GROUPS.map(g=>{
+        const list=MICROS.filter(n=>n.group===g);
+        const met=list.filter(n=>n.key==='sodium'?(total.sodium||0)<=pos(t.sodium):(total[n.key]||0)>=pos(t[n.key])).length;
+        return (
+          <div key={g} className="border-b border-zinc-900">
+            <button className="w-full flex justify-between items-center text-left py-2" aria-expanded={!!open[g]} onClick={()=>setOpen(o=>({...o,[g]:!o[g]}))}>
+              <span className="font-bold text-sm">{g}</span><span className="flex items-center gap-1 text-xs text-zinc-400">{met}/{list.length} met<Icon name={open[g]?'ChevronUp':'ChevronDown'} size={16}/></span>
+            </button>
+            {open[g]&&list.map(n=>{
+              const v=total[n.key]||0, tg=pos(t[n.key]), s=nutrientStatus(n,v,supp[n.key]||0,tg);
+              return (
+                <div key={n.key} className="mb-3">
+                  <div className="flex justify-between text-sm"><span>{n.label}</span><span className="text-zinc-300">{fmt(v)} / {fmt(tg)} {n.unit}</span></div>
+                  <Bar value={v} target={tg} color={s.color} height={8}/>
+                  <div className="flex justify-between text-[11px] mt-0.5"><span style={{color:s.color}}>{s.tag}{n.key==='sodium'?' (target is a ceiling)':''}</span><span className="text-zinc-400">{tg?Math.round(v/tg*100):0}%{supp[n.key]?` · ${fmt(supp[n.key])} from supplements`:''}</span></div>
+                </div>
+              );
+            })}
+          </div>
+        );
+      })}
+      <p className="text-[11px] text-zinc-500 mt-2">Foods often lack micronutrient data, so “Low” can mean “not reported”. Targets and limits are general adult references, not medical advice.</p>
+    </Card>
+  );
+}
+
+function Fuel({S,update,date,intent,clearIntent}){
+  const [modal,setModal]=useState(null);
+  const {total}=dayNutrition(S,date), t=S.settings.targets, food=getDay(S,date).food;
+  useEffect(()=>{
+    if(!intent) return;
+    if(intent==='barcode'||intent==='photo') setModal({type:intent});
+    if(intent==='supps') setTimeout(()=>{const el=document.getElementById('supps'); el&&el.scrollIntoView({block:'start'});},50);
+    clearIntent();
+  },[intent]);
+  const close=()=>setModal(null);
+  const manual=(slot)=>setModal({type:'new',initial:{slot}});
+  const saveMeal=(slot,list)=>{
+    const name=prompt('Name this meal',`My ${slot.toLowerCase()}`); if(!name||!name.trim()) return;
+    update(s=>{s.foods.unshift({id:uid(),name:name.trim(),brand:'',unit:'meal',amount:1,per:cleanN(list.reduce((a,e)=>addN(a,entryN(e)),{})),items:list.map(e=>e.name)});});
+  };
+  return (<>
+    <Card><div className="grid grid-cols-4 gap-2">
+      {[['calories','Calories','','#f4f4f5'],['protein','Protein','g','#f472b6'],['carbs','Carbs','g','#38bdf8'],['fat','Fat','g','#fbbf24']].map(([k,l,u,c])=><Ring key={k} label={l} unit={u} color={c} value={total[k]||0} target={pos(t[k])}/>)}
+    </div></Card>
+    <div className="grid grid-cols-4 gap-2 mb-3">
+      {[['barcode','ScanBarcode','Barcode'],['photo','Camera','AI photo'],['search','Search','Search'],['new','PenLine','Manual']].map(([type,i,l])=>
+        <button key={type} className="btn !flex-col !px-1 py-2 !text-xs" onClick={()=>type==='new'?manual():setModal({type})}><Icon name={i} className="text-zinc-200"/>{l}</button>)}
+    </div>
+    {SLOTS.map(slot=>{
+      const list=food.filter(e=>e.slot===slot);
+      return (
+        <Card key={slot} title={slot} right={<div className="flex items-center gap-1"><span className="text-xs text-zinc-400">{Math.round(list.reduce((a,e)=>a+num(entryN(e).calories),0))} kcal</span><IconBtn icon="Plus" label={'Add to '+slot} className="!text-white" onClick={()=>setModal({type:'search',slot})}/></div>}>
+          {!list.length&&<Empty>Nothing logged.</Empty>}
+          {list.map(e=>(
+            <div key={e.id} className="flex items-center border-b border-zinc-900">
+              <button className="flex-1 min-w-0 text-left py-2" onClick={()=>setModal({type:'edit',entry:e})}>
+                <div className="font-semibold truncate">{e.name}</div><div className="text-xs text-zinc-400">{fmt(e.amount)} {e.unit} · {macroLine(entryN(e))}</div>
+              </button>
+              <IconBtn icon="Copy" label={date===today()?'Duplicate':'Copy to today'} onClick={()=>logFood(update,today(),e.slot,[e])}/>
+              <IconBtn icon="Trash2" label="Delete" className="!text-red-400" onClick={()=>confirm(`Delete ${e.name}?`)&&update(s=>{const d=ensureDay(s,date);d.food=d.food.filter(x=>x.id!==e.id);})}/>
+            </div>
+          ))}
+          {list.length>1&&<button className="btn w-full mt-2 !text-sm" onClick={()=>saveMeal(slot,list)}><Icon name="BookmarkPlus" size={16}/>Save as meal</button>}
+        </Card>
+      );
+    })}
+    <Supplements S={S} update={update} date={date}/>
+    <MicroPanel S={S} date={date}/>
+    {modal?.type==='barcode'&&<BarcodeModal update={update} date={date} onClose={close}/>}
+    {modal?.type==='photo'&&<PhotoModal S={S} update={update} date={date} onClose={close} onManual={()=>manual()}/>}
+    {modal?.type==='search'&&<SearchModal S={S} update={update} date={date} slot={modal.slot} onClose={close} onChoose={f=>setModal({type:'new',initial:f})}/>}
+    {modal?.type==='new'&&<FoodForm title="Log food" isNew initial={modal.initial} onClose={close} onSave={(f,keep)=>{logFood(update,date,f.slot,[f]); if(keep) keepFood(update,f); close();}}/>}
+    {modal?.type==='edit'&&<FoodForm title="Edit entry" initial={modal.entry} onClose={close} onSave={(f,keep)=>{update(s=>{const d=ensureDay(s,date);const i=d.food.findIndex(x=>x.id===modal.entry.id); if(i>=0) d.food[i]={...f,id:modal.entry.id,per:cleanN(f.per)};}); if(keep) keepFood(update,f); close();}}/>}
+  </>);
+}
+/* ================= AI BODY ANALYSIS ================= */
+const bmiOf = (lb,inches) => pos(lb)&&pos(inches)?round(703*pos(lb)/pos(inches)**2,1):null;
+const SCAN_SCHEMA = {type:'OBJECT',properties:{usable:{type:'BOOLEAN'},issue:{type:'STRING'},bmi_low:{type:'NUMBER'},bmi_high:{type:'NUMBER'},bf_low:{type:'NUMBER'},bf_high:{type:'NUMBER'},confidence:{type:'STRING'},summary:{type:'STRING'},strengths:{type:'ARRAY',items:{type:'STRING'}},focus:{type:'ARRAY',items:{type:'STRING'}}},required:['usable','issue','bmi_low','bmi_high','bf_low','bf_high','confidence','summary','strengths','focus']};
+function BodyScan({S,update,go,goSettings}){
+  const p=S.profile, last=S.weights[S.weights.length-1];
+  const [photos,setPhotos]=useState([]),[ok,setOk]=useState(false),[busy,setBusy]=useState(false),[error,setError]=useState('');
+  const set=(k,v)=>update(s=>{s.profile[k]=v;});
+  const bmi=bmiOf(last?.weight,p.heightIn);
+  const adult=pos(p.age)>=18;
+  const addPhoto=async f=>{ setError(''); try{ const data=await shrinkImage(f); setPhotos(x=>[...x,data].slice(0,3)); }catch(e){ setError(e.message); } };
+  const analyze=async()=>{
+    setBusy(true); setError('');
+    try{
+      const prompt=`These are training progress photos an adult user took of themselves. Give a rough, respectful physique estimate to guide exercise programming. Data: sex ${p.sex||'not given'}, age ${p.age}, height_in ${p.heightIn||'unknown'}, weight_lb ${last?.weight||'unknown'}, goals: ${p.goals||'not given'}.
+Set usable=false with a short issue (and zeros) if there is no clearly visible single person, the person could be under 18, the image has nudity, or it is too unclear. Otherwise give a body fat % range and a BMI range (wide when unsure), confidence (low or medium), a 2-3 sentence neutral summary, up to 4 well developed areas and up to 4 areas to train more. Do not identify the person, rate attractiveness, diagnose, or advise dieting.`;
+      const r=await geminiCall(S.settings,{schema:SCAN_SCHEMA,contents:[{role:'user',parts:[{text:prompt},...photos.map(data=>({inlineData:{mimeType:'image/jpeg',data}}))]}]});
+      if(r.usable!==true) throw new Error(String(r.issue||'Those photos could not be analyzed.'));
+      const range=(a,b)=>pos(a)&&pos(b)?`${round(Math.min(a,b),0)}–${round(Math.max(a,b),0)}`:'';
+      update(s=>{ s.bodyScans.push({id:uid(),date:today(),weight:last?.weight||'',bmi,bmiRange:range(r.bmi_low,r.bmi_high),bfRange:range(r.bf_low,r.bf_high),confidence:String(r.confidence||'low'),summary:String(r.summary||''),strengths:Array.isArray(r.strengths)?r.strengths.map(String):[],focus:Array.isArray(r.focus)?r.focus.map(String):[]}); s.bodyScans=s.bodyScans.slice(-30); });
+      setPhotos([]);
+    }catch(e){ setError(e.message||'Analysis failed.'); }
+    finally{ setBusy(false); }
+  };
+  const scan=S.bodyScans[S.bodyScans.length-1];
+  return (
+    <Card title="AI body analysis" right={bmi&&<span className="text-sm text-zinc-400">BMI <b className="text-white">{bmi}</b></span>}>
+      <div className="grid grid-cols-3 gap-2 mb-2">{heightFields(p,set)}<NumField label="Age" value={p.age} onChange={v=>set('age',v)}/></div>
+      <p className="text-xs text-zinc-500 mb-3">{bmi?'BMI is calculated from your height and latest weigh-in. It does not separate muscle from fat.':'Enter height and log a weigh-in for a calculated BMI. A photo alone is only a rough guess.'}</p>
+      {scan&&<div className="bg-zinc-900 rounded-2xl p-3 mb-3">
+        <div className="flex justify-between text-xs text-zinc-500 mb-2"><span>Latest · {nice(scan.date)}</span><span>{scan.confidence} confidence</span></div>
+        <div className="grid grid-cols-2 gap-2 mb-2">
+          <div><div className="text-xl font-semibold">{scan.bfRange?scan.bfRange+'%':'—'}</div><div className="text-[11px] text-zinc-500">Body fat, photo guess</div></div>
+          <div><div className="text-xl font-semibold">{scan.bmi||scan.bmiRange||'—'}</div><div className="text-[11px] text-zinc-500">{scan.bmi?'BMI, calculated':'BMI, photo guess'}</div></div>
+        </div>
+        <p className="text-sm text-zinc-300">{scan.summary}</p>
+        {scan.strengths.length>0&&<p className="text-xs text-zinc-400 mt-2"><b className="text-zinc-200">Strong:</b> {scan.strengths.join(', ')}</p>}
+        {scan.focus.length>0&&<p className="text-xs text-zinc-400"><b className="text-zinc-200">Focus:</b> {scan.focus.join(', ')}</p>}
+        <label className="flex items-center gap-3 min-h-[44px] text-sm"><input type="checkbox" className="w-5 h-5 accent-white" checked={!!p.shareScan} onChange={e=>set('shareScan',e.target.checked)}/>Let the coach use this</label>
+        <div className="flex gap-2"><button className="btn btn-p flex-1" onClick={()=>{set('shareScan',true);go('train','coach-body');}}>Plan with coach</button>
+          <button className="btn btn-d" onClick={()=>confirm('Delete this analysis?')&&update(s=>{s.bodyScans=s.bodyScans.filter(x=>x.id!==scan.id);})}>Delete</button></div>
+        {S.bodyScans.length>1&&<div className="mt-2 text-xs text-zinc-500">{S.bodyScans.slice(0,-1).reverse().slice(0,5).map(x=><div key={x.id}>{short(x.date)}: body fat {x.bfRange||'—'}%{x.bmi?`, BMI ${x.bmi}`:''}</div>)}</div>}
+      </div>}
+      {!S.settings.apiKey?<button className="btn w-full" onClick={goSettings}>Add Gemini key to analyze photos</button>:
+       !adult?<p className="text-sm text-zinc-400">Photo analysis is for adults. Enter your age (18 or over) to use it.</p>:<>
+        <label className="flex items-start gap-3 py-2 text-sm text-zinc-300"><input type="checkbox" className="w-6 h-6 shrink-0 accent-white" checked={ok} onChange={e=>setOk(e.target.checked)}/><span>These are photos of me, clothed (e.g. shorts or sports bra). I understand they are sent to Google, and on a free API key may be used by Google and seen by human reviewers.</span></label>
+        {ok&&<>
+          <div className="grid grid-cols-2 gap-2 mb-2"><PhotoInput label="Take photo" capture onFile={addPhoto}/><PhotoInput label="Upload" onFile={addPhoto}/></div>
+          {photos.length>0&&<div className="flex gap-2 mb-2">{photos.map((d,i)=><button key={i} aria-label="Remove photo" className="relative" onClick={()=>setPhotos(photos.filter((_,j)=>j!==i))}><img alt="" src={'data:image/jpeg;base64,'+d} className="w-20 h-24 object-cover rounded-xl"/><span className="absolute top-1 right-1 bg-black rounded-full"><Icon name="X" size={14}/></span></button>)}</div>}
+          <button className="btn btn-p w-full" disabled={busy||!photos.length} onClick={analyze}>{busy?'Analyzing…':`Analyze ${photos.length||''} photo${photos.length===1?'':'s'}`}</button>
+          <p className="text-[11px] text-zinc-500 mt-2">Up to 3 (front, side, back). Photos are not saved in this app.</p>
+        </>}
+      </>}
+      {error&&<p className="text-sm text-red-400 mt-2">{error}</p>}
+    </Card>
+  );
+}
+/* ================= TAB 4: BODY ================= */
+function WeighForm({S,update,date}){
+  const forDate=d=>{const w=S.weights.find(x=>x.date===d); return {date:d,weight:w?.weight??'',bf:w?.bf??'',waist:w?.waist??''};};
+  const [f,setF]=useState(()=>forDate(date)),[msg,setMsg]=useState('');
+  useEffect(()=>{setF(forDate(date));setMsg('');},[date]);
+  const set=(k,v)=>{setMsg('');setF(p=>({...p,[k]:v}));};
+  const save=()=>{
+    if(!pos(f.weight)||!validDate(f.date)) return;
+    update(s=>{ s.weights=s.weights.filter(w=>w.date!==f.date); s.weights.push({id:uid(),...f}); s.weights.sort((a,b)=>a.date.localeCompare(b.date)); });
+    setMsg(`Saved ${f.weight} lb for ${nice(f.date)}.`);
+  };
+  return (
+    <Card title="Daily weigh-in" icon="Scale">
+      <div className="grid grid-cols-2 gap-2">
+        <NumField label="Weight (lbs)" value={f.weight} onChange={v=>set('weight',v)}/>
+        <Field label="Date" type="date" value={f.date} onChange={v=>{ if(validDate(v)){setMsg('');setF(forDate(v));} }}/>
+        <NumField label="Body fat %" value={f.bf} onChange={v=>set('bf',v)} placeholder="Optional"/>
+        <NumField label="Waist (in)" value={f.waist} onChange={v=>set('waist',v)} placeholder="Optional"/>
+      </div>
+      <button className="btn btn-p w-full mt-3" disabled={!pos(f.weight)} onClick={save}>Save weigh-in</button>
+      {msg&&<p className="text-zinc-200 text-sm mt-2">{msg}</p>}
+    </Card>
+  );
+}
+const movingAvg = (weights,d) => avg(weights.filter(w=>w.date>addDays(d,-7)&&w.date<=d).map(w=>num(w.weight)));
+function weeklyRate(weights){
+  if(weights.length<2) return null;
+  const end=weights[weights.length-1].date;
+  const pts=weights.filter(w=>w.date>addDays(end,-28)).map(w=>[(parseD(w.date)-parseD(end))/864e5,num(w.weight)]);
+  if(pts.length<2||pts[pts.length-1][0]-pts[0][0]<5) return null;
+  const mx=avg(pts.map(p=>p[0])), my=avg(pts.map(p=>p[1]));
+  return pts.reduce((a,[x,y])=>a+(x-mx)*(y-my),0)/pts.reduce((a,[x])=>a+(x-mx)**2,0)*7;
+}
+function Body({S,update,date,go,goSettings}){
+  const [range,setRange]=useState('30'),[overlay,setOverlay]=useState(''),[limit,setLimit]=useState(14);
+  const W=S.weights, first=W[0], last=W[W.length-1];
+  const end=today()>(last?.date||'')?today():last.date;
+  let start=range==='all'?(first?.date||end):addDays(end,-(Number(range)-1));
+  const days=[]; for(let d=start;d<=end&&days.length<3700;d=addDays(d,1)) days.push(d);
+  const byDate=new Map(W.map(w=>[w.date,num(w.weight)]));
+  const metric={
+    calories:['Calories (7-day avg)',d=>{const day=getDay(S,d); return day.food.length||Object.keys(day.supps).length?dayNutrition(S,d).total.calories||null:null;}],
+    steps:['Steps (7-day avg)',d=>pos(getDay(S,d).steps)||null],
+    sleep:['Sleep hrs (7-day avg)',d=>sleepHours(getDay(S,d).sleep)],
+  }[overlay];
+  const datasets=[
+    line('Scale weight',days.map(d=>byDate.get(d)??null),'#a1a1aa',{showLine:false}),
+    line('7-day average',days.map(d=>byDate.size&&d>=(first?.date||d)?(v=>v==null?null:round(v,2))(movingAvg(W,d)):null),'#f4f4f5',{pointRadius:0,borderWidth:3}),
+  ];
+  if(metric) datasets.push(line(metric[0],days.map(d=>{const v=avg(lastN(d,7).map(metric[1]).filter(x=>x!=null)); return v==null?null:round(v,1);}),'#38bdf8',{pointRadius:0,yAxisID:'y1',borderDash:[5,4]}));
+  const rate=weeklyRate(W), sign=v=>(v>0?'+':'')+round(v,2);
+  return (<>
+    <WeighForm S={S} update={update} date={date}/>
+    <Card title="Weight trend" icon="TrendingUp">
+      <Seg value={range} onChange={setRange} options={[['7','7D'],['30','30D'],['90','90D'],['all','All-Time']]} className="mb-2"/>
+      <span className="lbl">Compare with</span>
+      <Seg value={overlay} onChange={setOverlay} options={[['','None'],['calories','Calories'],['steps','Steps'],['sleep','Sleep']]} className="mb-2"/>
+      <ChartBox height={260} empty="Log a weigh-in to start your trend." data={{labels:days.map(short),datasets:W.length?datasets:[]}} options={metric?{scales:{y1:{position:'right',grid:{display:false},ticks:{color:'#38bdf8'}}}}:{}}/>
+    </Card>
+    <div className="grid grid-cols-2 gap-2 mb-3">
+      <Stat label="Starting" value={first?`${fmt(first.weight)} lb`:'—'} sub={first&&short(first.date)}/>
+      <Stat label="Current" value={last?`${fmt(last.weight)} lb`:'—'} sub={last&&short(last.date)}/>
+      <Stat label="7-day average" value={last?`${round(movingAvg(W,last.date),1)} lb`:'—'}/>
+      <Stat label="Weekly rate" value={rate==null?'—':`${sign(rate)} lb`} sub={rate==null?'needs 5+ days of data':'per week, last 28 days'}/>
+      <Stat label="Total change" value={first?`${sign(num(last.weight)-num(first.weight))} lb`:'—'}/>
+    </div>
+    <BodyScan S={S} update={update} go={go} goSettings={goSettings}/>
+    <Card title="Weigh-in history" icon="History">
+      {!W.length&&<Empty>No weigh-ins yet.</Empty>}
+      <div className="max-h-96 overflow-y-auto">
+        {[...W].reverse().slice(0,limit).map(w=><HistoryRow key={w.id||w.date} w={w} update={update}/>)}
+        {W.length>limit&&<button className="btn w-full mt-2" onClick={()=>setLimit(limit+60)}>Show more</button>}
+      </div>
+    </Card>
+  </>);
+}
+function HistoryRow({w,update}){
+  const [edit,setEdit]=useState(null);
+  if(edit) return (
+    <div className="border-b border-zinc-900 py-2">
+      <div className="text-sm font-bold mb-1">{nice(w.date)}</div>
+      <div className="grid grid-cols-3 gap-2">{[['weight','Lbs'],['bf','BF %'],['waist','Waist']].map(([k,l])=><NumField key={k} label={l} value={edit[k]??''} onChange={v=>setEdit(p=>({...p,[k]:v}))}/>)}</div>
+      <div className="flex gap-2 mt-2"><button className="btn flex-1" onClick={()=>setEdit(null)}>Cancel</button><button className="btn btn-p flex-1" disabled={!pos(edit.weight)} onClick={()=>{update(s=>{const i=s.weights.findIndex(x=>x.date===w.date); if(i>=0) s.weights[i]=edit;});setEdit(null);}}>Save</button></div>
+    </div>
+  );
+  return (
+    <div className="flex items-center border-b border-zinc-900">
+      <div className="flex-1 min-w-0 py-1"><b>{fmt(w.weight)} lb</b><div className="text-xs text-zinc-400">{nice(w.date)}{w.bf?` · ${w.bf}% BF`:''}{w.waist?` · ${w.waist} in waist`:''}</div></div>
+      <IconBtn icon="Pencil" label="Edit" onClick={()=>setEdit({...w})}/>
+      <IconBtn icon="Trash2" label="Delete" className="!text-red-400" onClick={()=>confirm('Delete this weigh-in?')&&update(s=>{s.weights=s.weights.filter(x=>x.date!==w.date);})}/>
+    </div>
+  );
+}
+/* ================= TAB 5: STATS & SETTINGS ================= */
+// Text cells that start like a formula are neutralised for spreadsheet apps.
+const csvCell = v => { if(typeof v==='number') return String(v); let s=String(v??''); if(/^[=+\-@\t\r]/.test(s)&&!/^-?\d+(\.\d+)?$/.test(s)) s="'"+s; return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; };
+const toCSV = rows => '﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
+function workoutCSV(S){
+  const rows=[['date','type','workout_or_modality','exercise','muscle','set','weight_lb','reps','rpe_rir','est_1rm_lb','duration_min','distance_mi','avg_hr','calories']];
+  chrono(S.workouts).forEach(w=>w.exercises.forEach(e=>e.sets.forEach((s,i)=>rows.push([w.date,'strength',w.name,e.name,e.muscle,i+1,s.w,s.r,s.rpe,round(e1rm(s.w,s.r),1),w.durationMin,'','',w.calories]))));
+  chrono(S.cardio).forEach(c=>rows.push([c.date,'cardio',c.modality,'','','','','','','',c.minutes,c.distance,c.hr,c.calories]));
+  return toCSV(rows);
+}
+function nutritionCSV(S){
+  const rows=[['date',...NUTRIENTS.map(n=>`${n.key}_${n.unit}`),'water_oz','steps','active_kcal','sleep_hrs','bedtime','wake','sleep_quality','weight_lb','body_fat_pct','waist_in','supplements_taken']];
+  const dates=[...new Set([...Object.keys(S.days),...S.weights.map(w=>w.date),...S.cardio.map(c=>c.date),...S.workouts.map(w=>w.date)])].sort();
+  dates.forEach(d=>{
+    const day=getDay(S,d),{total}=dayNutrition(S,d),w=S.weights.find(x=>x.date===d)||{},h=sleepHours(day.sleep);
+    rows.push([d,...NKEYS.map(k=>round(total[k]||0,3)),round(day.water.reduce((a,b)=>a+b,0),1),day.steps,dayBurn(S,d).total,h==null?'':round(h,2),day.sleep.bed,day.sleep.wake,day.sleep.quality||'',w.weight??'',w.bf??'',w.waist??'',Object.values(day.supps).map(x=>x.name).join('; ')]);
+  });
+  return toCSV(rows);
+}
+
+function Analytics({S,date}){
+  const [nut,setNut]=useState('all'),[range,setRange]=useState('14');
+  const t=S.settings.targets;
+  const weeks=Array.from({length:8},(_,i)=>lastN(addDays(date,-7*(7-i)),7));
+  const inWeek=(w,k)=>S.cardio.filter(c=>w.includes(c.date)).reduce((a,c)=>a+pos(c[k]),0);
+  const days=lastN(date,Number(range));
+  const labels=days.map(short);
+  const wake=days.map(d=>{const w=getDay(S,d).sleep.wake; if(!w) return null; const [h,m]=w.split(':').map(Number); return round(h+m/60,2);});
+  const beds=days.map(d=>getDay(S,d).sleep.bed).filter(Boolean).map(b=>{const [h,m]=b.split(':').map(Number); return (h*60+m+720)%1440;});
+  const sd=a=>{if(a.length<2) return null; const m=avg(a); return Math.sqrt(avg(a.map(x=>(x-m)**2)));};
+  const wsd=sd(wake.filter(x=>x!=null).map(x=>x*60)), bsd=sd(beds);
+  const logged=d=>getDay(S,d).food.length>0||Object.keys(getDay(S,d).supps).length>0;
+  const adherence=days.map(d=>{
+    if(!logged(d)) return null;
+    const {total}=dayNutrition(S,d);
+    const score=n=>{const v=total[n.key]||0,tg=pos(t[n.key]); if(!tg) return null; if(n.key==='sodium') return v<=tg?100:tg/v*100; return Math.min(100,v/tg*100);};
+    if(nut==='all') return round(avg(MICROS.map(score).filter(x=>x!=null)),0);
+    const n=MICROS.find(x=>x.key===nut), tg=pos(t[nut]); return tg?round((total[nut]||0)/tg*100,0):null;
+  });
+  const clock=v=>`${Math.floor(v)}:${pad(Math.round(v%1*60)%60)}`;
+  return (<>
+    <p className="text-sm text-zinc-400 mb-2">Charts end on {nice(date)}.</p>
+    <Card title="Weekly cardio" icon="HeartPulse">
+      <ChartBox type="bar" empty="Log cardio to see weekly totals." data={{labels:weeks.map(w=>short(w[0])),datasets:S.cardio.length?[{label:'Minutes',data:weeks.map(w=>inWeek(w,'minutes')),backgroundColor:'#f4f4f5'},{label:'Calories',data:weeks.map(w=>inWeek(w,'calories')),backgroundColor:'#fb7185',yAxisID:'y1'}]:[]}} options={{scales:{y:{beginAtZero:true},y1:{position:'right',beginAtZero:true,grid:{display:false}}}}}/>
+    </Card>
+    <Seg value={range} onChange={setRange} options={[['7','7D'],['14','14D'],['30','30D'],['90','90D']]} className="mb-3"/>
+    <Card title="Daily steps" icon="Footprints">
+      <ChartBox type="bar" empty="Log steps on the Hub." data={{labels,datasets:[{label:`Steps (target ${fmt(t.steps)})`,data:days.map(d=>pos(getDay(S,d).steps)||null),backgroundColor:'#fbbf24'}]}} options={{scales:{y:{beginAtZero:true}}}}/>
+    </Card>
+    <Card title="Sleep duration" icon="Moon">
+      <ChartBox type="bar" height={180} empty="Log sleep on the Hub." data={{labels,datasets:[{label:'Hours',data:days.map(d=>{const h=sleepHours(getDay(S,d).sleep);return h==null?null:round(h,2);}),backgroundColor:'#a78bfa'}]}} options={{scales:{y:{beginAtZero:true}}}}/>
+    </Card>
+    <Card title="Wake-time consistency" icon="AlarmClock">
+      <p className="text-sm text-zinc-300 mb-2">Typical variation: wake {wsd==null?'—':`±${Math.round(wsd)} min`}, bedtime {bsd==null?'—':`±${Math.round(bsd)} min`}{wake.some(x=>x!=null)?` · average wake ${clock(avg(wake.filter(x=>x!=null)))}`:''}</p>
+      <ChartBox height={180} empty="Log wake times to see consistency." data={{labels,datasets:[line('Wake time (24h, decimal)',wake,'#38bdf8')]}}/>
+    </Card>
+    <Card title="Micronutrient adherence" icon="Atom">
+      <Select value={nut} onChange={setNut} options={[['all','Average of all micronutrients'],...MICROS.map(n=>[n.key,n.label])]} className="mb-2"/>
+      <ChartBox empty="Log food or supplements to see adherence." data={{labels,datasets:[line('% of target',adherence,'#f4f4f5')]}} options={{scales:{y:{beginAtZero:true,suggestedMax:100}}}}/>
+    </Card>
+  </>);
+}
+
+function Settings({S,update,replace}){
+  const st=S.settings, t=st.targets;
+  const [showKey,setShowKey]=useState(false),[withKey,setWithKey]=useState(false),[msg,setMsg]=useState(null);
+  const set=(k,v)=>update(s=>{s.settings[k]=v;});
+  const tg=(k,v)=>update(s=>{s.settings.targets[k]=v;});
+  const ml=st.waterUnit==='ml';
+  const backup=async()=>{
+    const data=clone(S); if(!withKey) data.settings.apiKey='';
+    const ok=await saveFile(`ironlog-backup-${today()}.json`,JSON.stringify({app:'IronLog',exportedAt:new Date().toISOString(),data},null,2),'application/json');
+    if(ok){ update(s=>{s.lastBackup=today();}); setMsg({ok:true,text:'Backup exported.'}); }
+  };
+  const importFile=async e=>{
+    const file=e.target.files&&e.target.files[0]; e.target.value=''; if(!file) return;
+    try{
+      const parsed=JSON.parse(await file.text());
+      const data=parsed&&parsed.data?parsed.data:parsed;
+      if(!isObj(data)||!isObj(data.settings)||!isObj(data.days)) throw new Error('This is not an IronLog backup file.');
+      const next=normalize(data);
+      if(!confirm(`Replace ALL current data with this backup?\n${next.workouts.length} workouts, ${next.weights.length} weigh-ins, ${Object.keys(next.days).length} logged days.`)) return;
+      if(!next.settings.apiKey) next.settings.apiKey=st.apiKey;
+      replace(next); setMsg({ok:true,text:'Backup imported.'});
+    }catch(err){ setMsg({ok:false,text:err instanceof SyntaxError?'That file is not valid JSON.':err.message}); }
+  };
+  const target=(k,label)=><NumField key={k} label={label} value={t[k]} onChange={v=>tg(k,v)}/>;
+  return (<>
+    <Card title="Backup & export" icon="HardDriveDownload">
+      <p className="text-sm text-zinc-300 mb-2">Data lives only on this device. Export a backup regularly. Last backup: <b>{S.lastBackup?nice(S.lastBackup):'never'}</b>.</p>
+      <label className="flex items-center gap-3 min-h-[44px] text-sm"><input type="checkbox" className="w-6 h-6 accent-white" checked={withKey} onChange={e=>setWithKey(e.target.checked)}/>Include my API key in the backup file</label>
+      <div className="grid gap-2">
+        <button className="btn btn-p" onClick={backup}><Icon name="Download" size={18}/>Export Full Backup (.json)</button>
+        <label className="btn cursor-pointer"><Icon name="Upload" size={18}/>Import Backup (.json)<input type="file" accept=".json,application/json" className="hidden" onChange={importFile}/></label>
+        <button className="btn" onClick={()=>saveFile(`ironlog-workouts-${today()}.csv`,workoutCSV(S),'text/csv')}>Export Workout History (.csv)</button>
+        <button className="btn" onClick={()=>saveFile(`ironlog-nutrition-biometrics-${today()}.csv`,nutritionCSV(S),'text/csv')}>Export Nutrition & Biometrics (.csv)</button>
+      </div>
+      {msg&&<p className={'mt-2 font-semibold '+(msg.ok?'text-emerald-400':'text-red-400')}>{msg.text}</p>}
+    </Card>
+    <Card title="Daily targets" icon="Target">
+      <div className="grid grid-cols-2 gap-2">
+        {target('calories','Calories (kcal)')}{target('protein','Protein (g)')}{target('carbs','Carbs (g)')}{target('fat','Fats (g)')}
+        <NumField key={st.waterUnit} label={`Water (${ml?'mL':'oz'})`} value={t.water===''?'':ml?Math.round(t.water*OZ):round(t.water,1)} onChange={v=>tg('water',v===''?'':ml?v/OZ:v)}/>
+        <Select label="Water unit" value={st.waterUnit} onChange={v=>set('waterUnit',v)} options={[['oz','oz'],['ml','mL']]}/>
+        {target('steps','Daily steps')}{target('burn','Active kcal burned')}{target('sleep','Sleep (hrs)')}
+      </div>
+    </Card>
+    <Card title="Micronutrient targets" icon="Atom">
+      {MICRO_GROUPS.map(g=><div key={g} className="mb-3"><div className="text-xs font-bold text-zinc-200 mb-1">{g}</div><div className="grid grid-cols-2 gap-2">{MICROS.filter(n=>n.group===g).map(n=>target(n.key,`${n.label} (${n.unit})`))}</div></div>)}
+      <button className="btn w-full" onClick={()=>confirm('Reset all targets to defaults?')&&update(s=>{s.settings.targets=defaultSettings().targets;})}>Reset targets to defaults</button>
+      <p className="text-[11px] text-zinc-500 mt-2">Micronutrient defaults are general adult-male reference values. Edit them for you. Omega-3 has no official daily requirement.</p>
+    </Card>
+    <Card title="Training & estimates" icon="Timer">
+      <span className="lbl">Default rest timer</span>
+      <Seg value={num(st.rest)} onChange={v=>set('rest',v)} options={[[60,'60s'],[90,'90s'],[120,'120s'],[180,'180s']]} className="mb-2"/>
+      <div className="grid grid-cols-2 gap-2">
+        <NumField label="Custom rest (s)" value={st.rest} onChange={v=>set('rest',v)}/>
+        <NumField label="Bodyweight if none logged (lb)" value={st.defaultWeight} onChange={v=>set('defaultWeight',v)}/>
+        <NumField label="Resting kcal/day (optional)" value={st.restingCal||''} onChange={v=>set('restingCal',v)} className="col-span-2"/>
+      </div>
+      <label className="flex items-center gap-3 min-h-[44px] mt-2 text-sm"><input type="checkbox" className="w-6 h-6 accent-white" checked={!!st.dedupeSteps} onChange={e=>set('dedupeSteps',e.target.checked)}/>Don’t count walk/run cardio steps twice</label>
+    </Card>
+    <Card title="Google Gemini API" icon="KeyRound">
+      <span className="lbl">API key</span>
+      <div className="flex gap-2 mb-2"><input className="inp" aria-label="Gemini API key" type={showKey?'text':'password'} autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} value={st.apiKey} onChange={e=>set('apiKey',e.target.value.trim())} placeholder="Paste key"/><IconBtn icon={showKey?'EyeOff':'Eye'} label="Show or hide key" onClick={()=>setShowKey(!showKey)}/></div>
+      <Field label="Model" value={st.model} onChange={v=>set('model',v.trim())}/>
+      <p className="text-xs text-zinc-400 mt-2">Google began redirecting gemini-2.5-flash to a newer model on Dec 1, 2026. If a model is unavailable, the app tries gemini-3.5-flash-lite, then gemini-3.8-flash. The key is stored unencrypted in this browser.</p>
+    </Card>
+    <button className="btn btn-d w-full mb-3" onClick={()=>{ if(confirm('Erase ALL data on this device? Export a backup first.')&&confirm('This cannot be undone. Erase everything?')) replace(defaultState()); }}>Erase all data</button>
+  </>);
+}
+function Stats({S,update,replace,date,view,setView}){
+  return (<>
+    <Seg value={view} onChange={setView} options={[['charts','Analytics'],['settings','Settings & Backup']]} className="mb-3"/>
+    {view==='charts'?<Analytics S={S} date={date}/>:<Settings S={S} update={update} replace={replace}/>}
+  </>);
+}
+/* ================= APP SHELL ================= */
+function RestBanner({S,update}){
+  const [now,setNow]=useState(Date.now()),[done,setDone]=useState(0);
+  const end=S.restEnd;
+  useEffect(()=>{
+    if(!end) return;
+    setDone(0); setNow(Date.now());
+    let fired=false;
+    const t=setInterval(()=>{
+      const n=Date.now(); setNow(n);
+      if(n>=end&&!fired){ fired=true; clearInterval(t); if(n-end<5000){beep(); setDone(end);} update(s=>{if(s.restEnd===end) s.restEnd=0;}); }
+    },250);
+    return ()=>clearInterval(t);
+  },[end]);
+  useEffect(()=>{ if(!done) return; const t=setTimeout(()=>setDone(0),5000); return ()=>clearTimeout(t); },[done]);
+  if(!end&&!done) return null;
+  const left=Math.max(0,Math.ceil((end-now)/1000));
+  const adjust=d=>update(s=>{ if(s.restEnd){ s.restEnd=Math.max(Date.now()+1000,s.restEnd+d*1000); s.restTotal=Math.max(1,s.restTotal+d); } });
+  return (
+    <div className="fixed inset-x-0 z-40 px-3" style={{bottom:'calc(70px + env(safe-area-inset-bottom))'}}>
+      <div role="timer" className={'max-w-lg mx-auto rounded-2xl border border-zinc-600 bg-zinc-950 p-2 '+(!end&&done?'flash':'')}>
+        {end?<>
+          <div className="flex items-center gap-2">
+            <div className="flex-1 pl-2"><div className="text-[11px] font-medium text-zinc-400">Rest</div><div className="text-3xl font-semibold font-mono leading-none">{Math.floor(left/60)}:{pad(left%60)}</div></div>
+            <button className="btn" onClick={()=>adjust(-15)}>−15s</button><button className="btn" onClick={()=>adjust(15)}>+15s</button><button className="btn btn-p" onClick={()=>update(s=>{s.restEnd=0;})}>Skip</button>
+          </div>
+          <div className="mt-2"><Bar value={left} target={S.restTotal} height={6}/></div>
+        </>:<button className="w-full text-xl font-semibold" onClick={()=>setDone(0)}>Rest complete: go!</button>}
+      </div>
+    </div>
+  );
+}
+
+const TABS=[['hub','Hub','LayoutDashboard'],['train','Train','Dumbbell'],['fuel','Fuel','Utensils'],['body','Body','Scale'],['stats','Stats','ChartColumn']];
+
+function App(){
+  const [S,setS]=useState(loadState);
+  const [tab,setTab]=useState('hub'),[intent,setIntent]=useState(null),[statsView,setStatsView]=useState('charts');
+  const [date,setDate]=useState(today());
+  const [warn,setWarn]=useState(loadWarning);
+  const lastToday=useRef(today());
+
+  useEffect(()=>{
+    try{ localStorage.setItem(STORE_KEY,JSON.stringify(S)); }
+    catch(e){ setWarn('Could not save: storage is full or blocked. Export a backup now.'); }
+  },[S]);
+  useEffect(()=>{
+    try{ navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{}); }catch(e){}
+    const roll=()=>{ const t=today(); if(t!==lastToday.current){ const old=lastToday.current; lastToday.current=t; setDate(d=>d===old?t:d); } };
+    const sync=e=>{ if(e.key===STORE_KEY&&e.newValue){ try{ const n=normalize(JSON.parse(e.newValue)); setS(p=>JSON.stringify(p)===JSON.stringify(n)?p:n); }catch(_){} } };
+    document.addEventListener('visibilitychange',roll); window.addEventListener('storage',sync);
+    const t=setInterval(roll,60000);
+    return ()=>{document.removeEventListener('visibilitychange',roll); window.removeEventListener('storage',sync); clearInterval(t);};
+  },[]);
+
+  const update=fn=>setS(prev=>{ const next=clone(prev); fn(next); return next; });
+  const replace=next=>setS(next);
+  const switchTab=t=>{ setTab(t); window.scrollTo(0,0); };
+  const go=(t,what)=>{
+    switchTab(t);
+    if(t==='fuel'||t==='train') setIntent(what);
+  };
+  const props={S,update,date};
+  const goSettings=()=>{setStatsView('settings');switchTab('stats');};
+  const clearIntent=()=>setIntent(null);
+
+  return (
+    <div className="min-h-screen bg-black">
+      <header className="safe-top sticky top-0 z-30 bg-black border-b border-zinc-900">
+        <div className="max-w-lg mx-auto px-3 py-1.5 flex items-center gap-1">
+          <IconBtn icon="ChevronLeft" label="Previous day" onClick={()=>setDate(addDays(date,-1))}/>
+          <label className="relative flex-1 min-h-[44px] flex flex-col items-center justify-center">
+            <span className="font-semibold">{nice(date)}</span><span className="text-[11px] text-zinc-400">{date}</span>
+            <input type="date" aria-label="Pick date" className="absolute inset-0 opacity-0 w-full" value={date} onChange={e=>validDate(e.target.value)&&setDate(e.target.value)} onClick={e=>{try{e.target.showPicker&&e.target.showPicker();}catch(_){}}}/>
+          </label>
+          <IconBtn icon="ChevronRight" label="Next day" onClick={()=>setDate(addDays(date,1))}/>
+          {date!==today()&&<button className="btn !px-2 !text-sm" onClick={()=>setDate(today())}>Today</button>}
+          <IconBtn icon="Settings" label="Settings and backup" onClick={goSettings}/>
+        </div>
+        {warn&&<div className="bg-red-950 text-red-200 text-sm px-3 py-1 flex items-center justify-between"><span>{warn}</span><IconBtn icon="X" label="Dismiss" onClick={()=>setWarn('')}/></div>}
+        {S.active&&tab!=='train'&&<button className="w-full bg-white text-black font-semibold" onClick={()=>switchTab('train')}>Workout in progress: {S.active.name} →</button>}
+      </header>
+
+      <main className="max-w-lg mx-auto px-3 pt-3" style={{paddingBottom:'calc(170px + env(safe-area-inset-bottom))'}}>
+        <Boundary key={tab}>
+          {tab==='hub'&&<Hub {...props} go={go}/>}
+          {tab==='train'&&<Train {...props} intent={intent} clearIntent={clearIntent} goSettings={goSettings}/>}
+          {tab==='fuel'&&<Fuel {...props} intent={intent} clearIntent={clearIntent}/>}
+          {tab==='body'&&<Body {...props} go={go} goSettings={goSettings}/>}
+          {tab==='stats'&&<Stats {...props} replace={replace} view={statsView} setView={setStatsView}/>}
+        </Boundary>
+      </main>
+
+      <RestBanner S={S} update={update}/>
+      <nav className="safe-bot fixed bottom-0 inset-x-0 z-40 bg-black border-t border-zinc-900">
+        <div className="max-w-lg mx-auto grid grid-cols-5">
+          {TABS.map(([id,label,icon])=>
+            <button key={id} aria-current={tab===id?'page':undefined} onClick={()=>{setIntent(null);switchTab(id);}} className={'flex flex-col items-center justify-center gap-0.5 h-[62px] text-[10px] '+(tab===id?'text-white font-semibold':'text-zinc-500')}><Icon name={icon} size={22}/>{label}</button>)}
+        </div>
+      </nav>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<Boundary><App/></Boundary>);
+</script>
+</body>
+</html>
